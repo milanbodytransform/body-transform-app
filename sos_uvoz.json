@@ -1,0 +1,452 @@
+[
+{
+"id": "faq_01",
+"cat": "Ishrana",
+"q": "Da li merim hranu pre ili posle spremanja?",
+"alt": "sirovo ili kuvano, termička obrada, pečeno meso, kuvan pirinač, vaga, gramaža pre kuvanja",
+"a": "Sva hrana se meri pre termičke obrade. 100 grama mesa je 100 grama sirovog mesa. Tokom spremanja meso gubi vodu i bar trećinu svoje mase. Sa pirinčem je suprotno: on upija vodu, pa od 100 grama posle kuvanja bude 3 do 4 puta više.",
+"link": "",
+"ord": 1,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_02",
+"cat": "Ishrana",
+"q": "Da li moram da merim hranu?",
+"alt": "vaga, merenje, da li je obavezno, bez merenja, odokativno",
+"a": "U većini situacija, naročito u početku, merenje hrane je veoma bitno. Pre svega zbog mog uvida u ceo proces i zbog korekcija unosa tokom saradnje. Merenje će ti dati i iskustvo: kroz neko vreme imaćeš mnogo bolju sliku o tome koliko jedeš i kada ne meriš.",
+"link": "",
+"ord": 2,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_03",
+"cat": "Ishrana",
+"q": "Kako da spremam hranu, sa uljem ili bez?",
+"alt": "prženje, kuvanje, pečenje, ulje u kalorijama, da li se računa ulje",
+"a": "Kalorijski unos koji sam ti odredio računat je bez dodatog ulja za spremanje. Ako dodaješ ulje tokom spremanja, na primer za prženje, tu količinu kalorija uračunaj u zadati unos, da ga na dnevnom nivou ne bi u velikoj meri {premašio|premašila}.",
+"link": "",
+"ord": 3,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_04",
+"cat": "Ishrana",
+"q": "Kako da spremam hranu bez ulja?",
+"alt": "air fryer, rerna, pek papir, kuvanje, bez masnoće",
+"a": "Spremanje bez ulja je još bolja opcija. Možeš da kuvaš (jaja, meso, riba), da pečeš u rerni na pek papiru ili da koristiš air fryer. Tako izbegavaš nepotreban unos kalorija koje ničemu ne doprinose, a mogu da ti naruše rezultat.",
+"link": "",
+"ord": 4,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_05",
+"cat": "Ishrana",
+"q": "Ako spremam na ulju, koje ulje da koristim?",
+"alt": "maslac, mast, maslinovo, kokosovo, suncokretovo, na čemu da pržim",
+"a": "Ako ipak spremaš na minimalno ulja, preporučujem maslac, svinjsku mast, maslinovo ulje ili kokosovo ulje. To su masnoće koje trpe visoke temperature i ne oksidišu lako. U svakom slučaju koristi što manje.",
+"link": "",
+"ord": 5,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_06",
+"cat": "Ishrana",
+"q": "Da li moram da merim svu hranu, i povrće?",
+"alt": "salata, povrće, krastavac, paprika, brokoli, kupus, da li se meri salata",
+"a": "Bitno je da meriš ključne namirnice koje imaju više kalorija. Povrće i salatno povrće (zelena salata, kupus, brokoli, kelj, karfiol, paprika, krastavac, tikvica) ne moraš da meriš, samo okvirno proceni. Mahunarke, krompir i slično povrće moraš da meriš.",
+"link": "",
+"ord": 6,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_07",
+"cat": "Ishrana",
+"q": "Da li moram striktno da poštujem jelovnik ili mogu da kombinujem?",
+"alt": "sam da sastavljam obroke, svoj jelovnik, pratim kalorije, 80/20, fleksibilno",
+"a": "Jelovnika se ne moraš striktno držati, ali je veoma važno da poštuješ kalorijski unos koji sam odredio. Inače neću imati tačan uvid u proces, pa korekcije koje pravim možda neće biti odgovarajuće. Ako {sam|sama} pratiš unos, drži se principa 80/20. To je objašnjeno u dva e-booka koja si {dobio|dobila} na početku saradnje.",
+"link": "",
+"ord": 7,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_08",
+"cat": "Ishrana",
+"q": "Ako sam pratim unos, da li moram 100% da pogodim kalorije i makrose?",
+"alt": "tolerancija, plus minus, odstupanje, makrosi, proteini, tačno u gram",
+"a": "Ne. Dovoljno je da kalorije budu u granicama od minus 50 do plus 50 kcal, a proteini, ugljeni hidrati i masti od minus 10 do plus 10 grama. Pazi samo da unos masti ne ide ispod 0,7 grama po kilogramu telesne mase, što posebno važi za žene.",
+"link": "",
+"ord": 8,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_09",
+"cat": "Ishrana",
+"q": "Mogu li da smanjim ugljene hidrate, a dodam masti za iste kalorije?",
+"alt": "manje hidrata više masti, zamena makrosa, low carb dan",
+"a": "Da. Ako ti se tog dana jede više masti, a manje ugljenih hidrata, slobodno ih zameni tako da kalorije ostanu iste. Pazi samo da ugljene hidrate ne spuštaš previše u odnosu na ono što sam zadao i da to ne bude baš svaki dan. Javi mi na Telegramu kada to radiš.",
+"link": "",
+"ord": 9,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_10",
+"cat": "Ishrana",
+"q": "Mogu li da smanjim masti, a dodam ugljene hidrate za iste kalorije?",
+"alt": "više hidrata manje masti, zamena makrosa",
+"a": "Da. Ako ti se tog dana jede više ugljenih hidrata, a manje masti, slobodno ih zameni tako da ispratiš zadati kalorijski unos. Pazi samo da unos masti ne bude ispod 0,7 grama po kilogramu telesne mase, što posebno važi za žene. Javi mi na Telegramu kada to radiš.",
+"link": "",
+"ord": 10,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_11",
+"cat": "Ishrana",
+"q": "Da li imamo cheat meal ili cheat dan?",
+"alt": "čit, cheat, slobodan obrok, slobodan dan, nagradni obrok",
+"a": "Moj pristup se ne bazira na tome. Želim da pronađeš izbalansiran odnos prema hrani i da je ne posmatraš kao kratkoročno odricanje, već kao proces koji te vodi do cilja i gradi navike koje ćeš zadržati i posle saradnje. Ako ti je ovo pitanje na umu, obavezno pročitaj dva e-booka koja sam ti poslao na početku.",
+"link": "",
+"ord": 11,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_12",
+"cat": "Ishrana",
+"q": "Šta kada mi se jede slatko ili nešto van plana?",
+"alt": "slatkiši, čokolada, sniker, želja za slatkim, kako da uklopim slatko",
+"a": "Umesto cheat meal-a, pametnije je da pojedeš nešto slatko i uklopiš ga u unos u tom trenutku, nego da željno odlažeš pa završiš sa prejedanjem od više dana. Ponekad posle treninga možeš da pojedeš, na primer, Snickers i da to nadoknadiš oduzimanjem ugljenih hidrata iz tog obroka, bez griže savesti. Vremenom ćeš ishranu posmatrati sa mnogo manje stresa.",
+"link": "",
+"ord": 12,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_13",
+"cat": "Ishrana",
+"q": "Šta ako mi se stalno jede slatko?",
+"alt": "stalna želja za slatkim, ne mogu da prestanem, emotivno jedenje, prejedanje",
+"a": "U tom slučaju mi piši na Telegramu, da vidimo šta je najbolje rešenje za tebe. Ako je uzrok na emotivnom nivou, preporučiću ti rad sa psihoterapeutom, jer je ključ u rešavanju uzroka, a ne samo posledice. Važno mi je da imaš slobodu da mi se obratiš za ovakve stvari.",
+"link": "",
+"ord": 13,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_14",
+"cat": "Ishrana",
+"q": "Šta kada pojedem nešto van plana i prekoračim kalorije?",
+"alt": "prekoračenje, pojeo više, prejeo se, greška u ishrani, pokvario dan",
+"a": "Ništa, život ide dalje. Samo nastavi po planu i javi mi na Telegramu, što konkretnije, da bih imao uvid u ceo proces. Informacije koje mi daješ su mi najvažnije za tvoje rezultate. Ako nisi {iskren|iskrena} oko toga, neću moći da ti pomognem da dođeš do cilja.",
+"link": "",
+"ord": 14,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_15",
+"cat": "Ishrana",
+"q": "Kako da jedem na poslovnom putu ili na dešavanjima?",
+"alt": "putovanje, restoran, slava, svadba, rođendan, odmor, hotel, van kuće",
+"a": "Obavezno pročitaj dva e-booka koja si {dobio|dobila} na početku, a za savet oko organizacije mi piši na Telegramu, pa ćemo proći opcije za tvoju konkretnu situaciju.",
+"link": "",
+"ord": 15,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_16",
+"cat": "Ishrana",
+"q": "Da li je redosled obroka bitan?",
+"alt": "koji obrok prvi, zamena redosleda, doručak umesto večere",
+"a": "Redosled obroka je jedna od najmanje bitnih stvari u ishrani. Ne moraš da se držiš redosleda iz jelovnika. Najbitnije je da ispoštuješ kalorije i makrose. Redosled prilagodi svojoj situaciji: sitosti, energiji i organizaciji dana.",
+"link": "",
+"ord": 16,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_17",
+"cat": "Ishrana",
+"q": "Da li je vreme obroka bitno?",
+"alt": "tajming, kada da jedem, kasno uveče, pre spavanja, posle 18h, koliko obroka",
+"a": "Tajming je skoro nevažan. Bitno je da imaš bar 3 obroka dnevno bogata proteinima, a ugljene hidrate i masti rasporedi tako da budeš {sit|sita} i imaš energije. Jedino izbegavaj velike količine hrane 2 sata pre spavanja, da ne remetiš kvalitet sna.",
+"link": "",
+"ord": 17,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_18",
+"cat": "Zamena namirnica",
+"q": "Mogu li da menjam namirnice u jelovniku?",
+"alt": "zamena namirnica, ne volim, nemam kod kuće, druga namirnica, kostur jelovnika",
+"a": "Da. Možeš da koristiš kostur mog jelovnika i da neke namirnice zameniš drugim. Bitno je da zamena po kalorijama i makrosima bude približna onoj koju sam zadao. U ovoj grupi imaš primere za proteine, ugljene hidrate i masti.",
+"link": "",
+"ord": 18,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_19",
+"cat": "Zamena namirnica",
+"q": "Čime mogu da zamenim piletinu?",
+"alt": "pileće belo, ćuretina, svinjski file, riba, oslić, orada, brancin, pastrmka, zamena mesa, proteini",
+"a": "Pileće belo meso možeš bez merenja da zameniš istom količinom ćurećeg belog mesa, svinjskog filea, drugog nemasnog mesa ili nemasne ribe (oslić, orada, brancin, pastrmka), ako se spremaju na isti način. Ne moraš ništa da unosiš u aplikaciju, samo pojedi istu količinu.",
+"link": "",
+"ord": 19,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_20",
+"cat": "Zamena namirnica",
+"q": "Hoću piletinu umesto lososa, šta da radim?",
+"alt": "losos, masna riba, piletina umesto lososa, fale masti",
+"a": "Možeš da uzmeš istu količinu belog mesa, ali zbog manjka masti dodaj još nešto da nadoknadiš oko 20 grama masti razlike. To može biti maslinovo ulje u salati, masline, avokado ili orašasti plodovi.",
+"link": "",
+"ord": 20,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_21",
+"cat": "Zamena namirnica",
+"q": "Hoću lososa umesto piletine, šta da radim?",
+"alt": "losos umesto piletine, masnije meso, višak masti",
+"a": "Tada u tom ili nekom drugom obroku tog dana oduzmi višak masti koji si {dodao|dodala}. Proveri razliku, pa smanji neki izvor masti: orašaste plodove, masne sireve, maslinovo ulje, masline, avokado ili kikiriki puter.",
+"link": "",
+"ord": 21,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_22",
+"cat": "Zamena namirnica",
+"q": "Čime mogu da zamenim pirinač?",
+"alt": "testenina, makarone, špagete, kinoa, kuskus, kornfleks, galete, griz, palenta, ugljeni hidrati",
+"a": "100 grama belog pirinča možeš bez računanja da zameniš istom količinom testenine, kinoe, kuskusa, kornfleksa, pirinčanih ili kukuruznih galeta, odnosno pirinčanog, pšeničnog ili kukuruznog griza (palente).",
+"link": "",
+"ord": 22,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_23",
+"cat": "Zamena namirnica",
+"q": "Čime mogu da zamenim ovsene pahuljice?",
+"alt": "ovsene, pahuljice, griz, kornfleks, kaša",
+"a": "Ovsene pahuljice možeš bez merenja da zameniš drugim pahuljicama, pirinčanim ili pšeničnim grizom ili kornfleksom. Razlikuju se po mastima i vlaknima, ali su kalorije približne, pa razlika nije znatna.",
+"link": "",
+"ord": 23,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_24",
+"cat": "Zamena namirnica",
+"q": "Mogu li krompir umesto pirinča?",
+"alt": "krompir, pirinač, koliko krompira, batat, pire",
+"a": "Možeš, ali količinu prilagodi tako da ugljeni hidrati ostanu isti. Za 100 grama pirinča to je oko 400 grama krompira. Uvek možeš da proveriš u aplikaciji, a vremenom ćeš ovo znati napamet.",
+"link": "",
+"ord": 24,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_25",
+"cat": "Zamena namirnica",
+"q": "Mogu li hleb umesto pirinča ili krompira?",
+"alt": "hleb, beli hleb, integralni, koliko hleba, kajzerica",
+"a": "Možeš. Iako beli hleb nije nutritivno savršena namirnica, kada ti zatreba slobodno ga uklopi, a može i neki kvalitetniji hleb. Za 100 grama pirinča ide 130 do 140 grama hleba. Isto važi i kada hleb menjaš za krompir ili drugi izvor ugljenih hidrata.",
+"link": "",
+"ord": 25,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_26",
+"cat": "Zamena namirnica",
+"q": "Mogu li da menjam voće?",
+"alt": "voće, banana, jabuka, pomorandža, drugo voće",
+"a": "Da, bilo koje voće možeš da zameniš drugim. Samo prilagodi količinu preko aplikacije. Ako drugo voće ima više kalorija, malo smanji ugljene hidrate u nekom obroku. Ako ima manje, dodaj ih u drugom obroku.",
+"link": "",
+"ord": 26,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_27",
+"cat": "Zamena namirnica",
+"q": "Da li moram da računam bobičasto voće posebno?",
+"alt": "maline, kupine, borovnice, višnje, bobičasto, šumsko voće",
+"a": "Ne. Maline, kupine, borovnice i višnje imaju skoro isti kalorijski unos, pa ih samo zameni u istoj količini, bez unošenja u aplikaciju.",
+"link": "",
+"ord": 27,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_28",
+"cat": "Zamena namirnica",
+"q": "Kako da menjam izvore masti?",
+"alt": "masti, zdrave masti, masni sir, kvalitetne masti",
+"a": "Važi isti princip kao i za ostale namirnice. Poenta je da masti na dnevnom nivou budu pretežno iz kvalitetnijih izvora (jaja, morska riba, maslinovo ulje, avokado, masline, orašasti plodovi), a manje iz masnih sireva, masnog mesa i mesnih prerađevina.",
+"link": "",
+"ord": 28,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_29",
+"cat": "Zamena namirnica",
+"q": "Hoću tunjevinu ili nemasno meso umesto jaja, šta da radim?",
+"alt": "jaja, tunjevina, ne jedem jaja, bez jaja, tortilja",
+"a": "Tada nadoknadi masti koje fale iz jaja, u tom ili nekom drugom obroku, da bi na dnevnom nivou {ispunio|ispunila} unos masti i kalorija. To može biti avokado, masline, maslinovo ulje, orašasti plodovi ili masniji sir. Razliku preračunaj u aplikaciji.",
+"link": "",
+"ord": 29,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_30",
+"cat": "Zamena namirnica",
+"q": "Čime mogu da zamenim badem?",
+"alt": "badem, lešnik, orah, indijski orah, kikiriki, kikiriki puter, orašasti, koštunjavo",
+"a": "Badem možeš bez računanja da zameniš istom količinom indijskog oraha, lešnika, oraha, kikirikija ili kikiriki putera. Sve su približnog sastava, pa ne moraš ništa da unosiš u aplikaciju.",
+"link": "",
+"ord": 30,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_31",
+"cat": "Zamena namirnica",
+"q": "Čime mogu da zamenim maslinovo ulje?",
+"alt": "maslinovo ulje, ulje u salati, masline, avokado",
+"a": "Za istu količinu kalorija možeš da dodaš drugi kvalitetan izvor masti: masline, avokado, orašaste plodove ili masniji sir (ali ne uvek). Za ovo koristi aplikaciju, da se uklopiš u unos.",
+"link": "",
+"ord": 31,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_32",
+"cat": "Trening",
+"q": "Kako se zagrevam za trening?",
+"alt": "zagrevanje, traka, razgibavanje, zagrevajuće serije, pre treninga",
+"a": "Ako želiš, pusti traku 5 do 10 minuta da podigneš puls, pa odradi klasične vežbe razgibavanja ili svoju rutinu, bez statičkog istezanja. Glavni deo zagrevanja je da na prvoj vežbi postepeno podižeš opterećenje dok ne dođeš do radne serije. Ako na treningu imaš više mišićnih grupa, prva vežba za svaku treba da ima par zagrevajućih serija. Zagrevajuće serije se ne rade sa velikim naporom, služe samo da te pripreme za glavni deo.",
+"link": "",
+"ord": 32,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_33",
+"cat": "Trening",
+"q": "Da li treba da se istežem posle treninga?",
+"alt": "istezanje, stretching, posle treninga, rastezanje",
+"a": "Može, ali nije nužno. Istraživanja pokazuju da statičko istezanje nema značajan uticaj na prevenciju povreda. Radi ga ako ti prija.",
+"link": "",
+"ord": 33,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_34",
+"cat": "Trening",
+"q": "Da li moram da radim kardio posle treninga?",
+"alt": "kardio, traka, bicikl, kada kardio, pre treninga, slobodan dan",
+"a": "Ne. Kardio sam stavio posle treninga zbog uštede vremena. Možeš da ga radiš i drugim danima, ili istog dana kada imaš trening, samo ne pre treninga.",
+"link": "",
+"ord": 34,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_35",
+"cat": "Trening",
+"q": "Kako da odredim opterećenje za vežbu?",
+"alt": "kilaža, težina, koliko kila, sa koliko da radim, teg",
+"a": "Opterećenje biraš prema rasponu ponavljanja koji sam zadao, tako da vežbu odradiš sa dobrom tehnikom, a da poslednja 2 do 3 ponavljanja idu uz dosta veći napor. Ako nisi {siguran|sigurna}, kreni sa opterećenjem koje ti je 100% sigurno, pa mi pošalji snimke. Korigovaću tehniku i usmeriti te za dalje.",
+"link": "",
+"ord": 35,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_36",
+"cat": "Trening",
+"q": "Da li moram da treniram baš onim danima koje si napisao?",
+"alt": "promena dana, pomeranje treninga, drugi dan, propustio trening, raspored",
+"a": "Ne. Ako su treninzi ponedeljkom, sredom i petkom, možeš da treniraš i utorkom, četvrtkom i subotom. Ako su ponedeljak, utorak, četvrtak i petak, možeš sve da pomeriš za jedan dan, a u nekim slučajevima i da spojiš sva 4 treninga kada nemaš drugih opcija.",
+"link": "",
+"ord": 36,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_37",
+"cat": "Trening",
+"q": "Da li moram da radim vežbe istim redosledom ako je gužva?",
+"alt": "redosled vežbi, zauzeta sprava, gužva u teretani, čekam spravu",
+"a": "Treninge sam pripremio prema tvom cilju, pa je i redosled vežbi uzet u obzir. Ali ako je gužva, bolje je da malo zarotiraš vežbe nego da čekaš 15 minuta na sledeću.",
+"link": "",
+"ord": 37,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_38",
+"cat": "Trening",
+"q": "Da li moram da snimam vežbe i šaljem ti ih?",
+"alt": "snimak, video, tehnika, pregled, klip",
+"a": "Nije obaveza, ali smatram da je to jedan od najbitnijih delova saradnje. Kroz snimke ti korigujem tehniku i usmeravam te za intenzitet, da trening bude što efikasniji. Kada je vežba dobra, reći ću ti da je ne šalješ narednih nekoliko nedelja.",
+"link": "",
+"ord": 38,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_39",
+"cat": "Trening",
+"q": "Kada da šaljem video snimke?",
+"alt": "kada šaljem snimak, subota, nedelja, vikend, koliko čekam odgovor",
+"a": "Snimke šalji radnim danima posle završenog treninga. Tog dana ih pregledam i šaljem korekcije. Subotom radim samo izveštaje, pa tada ne gledam klipove, a nedelja je uglavnom neradni dan.",
+"link": "",
+"ord": 39,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_40",
+"cat": "Trening",
+"q": "Šta ako mi je trening lak?",
+"alt": "lak trening, ne osećam ništa, nisam se umorio, premalo, intenzitet",
+"a": "Koliko je trening težak odlučuješ ti. Ako osećaš da ništa nisi {uradio|uradila}, to je znak da trening nije odrađen dovoljnim intenzitetom. Zato su mi snimci važni, da pogodimo intenzitet. Treninzi su prilagođeni da budu optimalni, ali serije moraju da budu dovoljno intenzivne.",
+"link": "",
+"ord": 40,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_41",
+"cat": "Oznake na treningu",
+"q": "Šta znači broj serija?",
+"alt": "sets, serije, radne serije, koliko serija",
+"a": "Serije (sets) su radne serije koje radiš na treningu. To su glavne serije i ne uključuju zagrevanje. Ako piše 3, radiš 3 radne serije te vežbe.",
+"link": "",
+"ord": 41,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_42",
+"cat": "Oznake na treningu",
+"q": "Šta znači raspon ponavljanja, npr. 6 do 10?",
+"alt": "reps, ponavljanja, raspon, 6 do 10, 7 do 11, koliko ponavljanja",
+"a": "To je raspon ponavljanja za tu vežbu. Biraš opterećenje sa kojim u tom rasponu radiš blizu otkaza u svim radnim serijama. Kroz serije ne povećavaš opterećenje: ostaje isto, ili ga smanjiš ako ne izvučeš najmanji zadati broj ponavljanja.",
+"link": "",
+"ord": 42,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_43",
+"cat": "Oznake na treningu",
+"q": "Koliko da odmaram između serija?",
+"alt": "pauza, odmor, minuti, sekunde, između serija",
+"a": "Pauza je vreme pripreme za sledeću seriju i služi kao okvirna preporuka, nije striktna. Doziraj je po osećaju. Ako si {spreman|spremna} za sledeću seriju za manje od 2 minuta, to je znak da serija nije bila dovoljno intenzivna. Ako treniraš jako, a pauza je kratka, broj ponavljanja i kvalitet narednih serija dosta padaju.",
+"link": "",
+"ord": 43,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_44",
+"cat": "Oznake na treningu",
+"q": "Šta znače A1, A2, B1, B2?",
+"alt": "superset, superserija, A1, A2, B1, B2, C1, dve vežbe zajedno",
+"a": "To su superserije, kombinacija dve vežbe koje se rade jedna za drugom. Odradiš seriju vežbe A1, napraviš preporučenu pauzu, pa seriju vežbe A2, opet pauza, i tako do zadatog broja serija. B1 ide sa B2 i tako redom. Cilj superserija je samo da skrate trening, pa ako ti to nije važno, možeš sve da odradiš standardno, jednu vežbu za drugom.",
+"link": "",
+"ord": 44,
+"src": "FAQ e-book"
+},
+{
+"id": "faq_45",
+"cat": "Oznake na treningu",
+"q": "Šta su myo-reps?",
+"alt": "myo reps, majo reps, mio reps, aktivaciona serija, mini serije, 3+3+3",
+"a": "Myo-reps je napredna tehnika koja omogućava mnogo veći intenzitet u kraćem vremenu. Ako je imaš u treningu, obavezno pogledaj moj video u kom sam sve detaljno objasnio. Ako posle toga imaš pitanja, piši mi na Telegramu.",
+"link": "https://www.youtube.com/watch?v=CORxA96dy4M",
+"ord": 45,
+"src": "FAQ e-book"
+}
+]

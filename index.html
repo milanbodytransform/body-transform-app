@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Transform · Admin panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="dark"]{
+  --bg:#051621;--side:#0B1C26;--card:#121F27;--card2:#172833;--line:#2A3944;
+  --tx:#FFFFFF;--tx2:#CDD0D2;--mu:#9BA1A4;
+  --pri:#1E6FD9;--pritx:#FFFFFF;--acc:#6FB3FF;--brand:#034285;
+  --navbg:#034285;--navtx:#FFFFFF;--chip:#0A3A6E;--chiptx:#CFE4FF;
+  --red:#FF7A8A;--amber:#FFC56B;--green:#5FD9A0;--ghost:#FFFFFF;--shade:rgba(0,0,0,.6);
+}
+[data-theme="light"]{
+  --bg:#F3F6FA;--side:#FFFFFF;--card:#FFFFFF;--card2:#F3F6FA;--line:#D5DEE9;
+  --tx:#0B1B2B;--tx2:#2B3B4C;--mu:#55657A;
+  --pri:#034285;--pritx:#FFFFFF;--acc:#034285;--brand:#034285;
+  --navbg:#E3ECF7;--navtx:#034285;--chip:#E3ECF7;--chiptx:#034285;
+  --red:#C4233A;--amber:#8A5A00;--green:#0E7A4B;--ghost:#034285;--shade:rgba(11,27,43,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,sans-serif;font-size:14px;line-height:1.5}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
+button{cursor:pointer}
+.app{display:flex;gap:16px;padding:12px;min-height:100vh;align-items:flex-start}
+.side{flex:0 0 232px;background:var(--side);border:1px solid var(--line);border-radius:18px;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:12px;min-height:calc(100vh - 24px)}
+.logo{font-weight:700;letter-spacing:.06em;padding:4px 14px 18px;font-size:15px}
+.logo small{display:block;font-weight:500;letter-spacing:0;color:var(--mu);font-size:11px}
+.nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.nav button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:10px;border:none;background:transparent;color:var(--mu);font-weight:500;text-align:left}
+.nav button:hover{color:var(--tx)}
+.nav button.on{background:var(--navbg);color:var(--navtx)}
+.nav svg,.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px;padding:8px 4px 40px}
+.mainin{display:flex;flex-direction:column;gap:18px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.t-back{display:flex;align-items:center;gap:10px;margin-bottom:8px}.t-back .btn{white-space:nowrap;flex:none}
+.crumb{font-size:12px;color:var(--mu);display:flex;gap:6px;align-items:center;min-height:20px}
+.crumb button{border:none;background:none;color:var(--acc);padding:0;font-size:12px}
+h1{margin:0;font-size:28px;font-weight:600;line-height:1.25}
+h1 .n{color:var(--acc);font-size:18px}
+h2{margin:0;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:none;background:var(--pri);color:var(--pritx);font-weight:600}
+.btn.ghost{background:transparent;border:1.5px solid var(--ghost);color:var(--ghost)}
+.btn.danger{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+.btn.small{min-height:36px;padding:0 14px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;color:var(--tx)}
+.search{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+.search::placeholder,input::placeholder,textarea::placeholder{color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left;color:var(--tx);width:100%}
+button.card:hover,button.card.sel{border-color:var(--acc)}
+.card .big{font-size:17px;font-weight:500}
+.card .big b{color:var(--acc);font-weight:500}
+.av{width:42px;height:42px;border-radius:50%;background:var(--chip);color:var(--chiptx);display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.nm{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.sub{font-size:12px;color:var(--mu)}
+.sub.red{color:var(--red)}.sub.amber{color:var(--amber)}.sub.green{color:var(--green)}
+.chip{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--chip);color:var(--chiptx);font-size:12px;font-weight:600}
+.cols{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.cols>.left{flex:3 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.panel{flex:1 1 300px;max-width:380px;background:var(--side);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
+.panel .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.kv span:first-child{color:var(--mu)}
+.kv span:last-child{text-align:right;overflow-wrap:anywhere}
+.strip{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.strip i{width:12px;background:var(--pri);flex:none}
+.strip>div{padding:12px 14px}
+.hint{font-size:12px;color:var(--mu);background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.empty{color:var(--mu);padding:28px 16px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;text-align:left;color:var(--tx)}
+.list{display:flex;flex-direction:column;gap:8px}
+.modal{position:fixed;inset:0;background:var(--shade);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:50}
+.modal.on{display:flex}
+.sheet{background:var(--side);border:1px solid var(--line);border-radius:18px;padding:22px;width:100%;max-width:560px;display:flex;flex-direction:column;gap:14px}
+.sheet h3{margin:0;font-size:20px;font-weight:600}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.f input,.f select,.f textarea{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 14px;width:100%}
+.f textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--tx);font-weight:500;min-height:40px}
+.pay{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:center}
+.pay input[type=checkbox]{width:22px;height:22px;min-height:0}
+.pay label{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:0;text-transform:none;color:var(--tx);font-weight:500}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.tags.wide{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.tag{position:relative;display:block;cursor:pointer}
+.tag input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.tag span{display:flex;align-items:center;min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px;line-height:1.25;color:var(--tx2);letter-spacing:0;text-transform:none;font-weight:500}
+.tag input:checked+span{background:var(--pri);border-color:var(--pri);color:var(--pritx);font-weight:600}
+.tag input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.badge{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--red);color:var(--bg);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.imp,.f label.imp{color:var(--red);font-weight:600}
+.imp.box{border:1px solid var(--red);border-radius:12px;padding:10px 12px;font-size:13px}
+.uqg{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.uqh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.uqs{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--mu);text-transform:uppercase;margin-top:4px}
+.foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast.on{opacity:1}
+.status{font-size:12px;color:var(--amber)}
+.iz-tblw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.iz-tbl{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
+.iz-tbl th,.iz-tbl td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.iz-tbl th:first-child{text-align:left}
+.iz-tbl thead th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:600}
+.iz-tbl tbody th{font-weight:600}
+.iz-tbl tbody tr:last-child th,.iz-tbl tbody tr:last-child td{border-bottom:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 40px;min-width:40px;max-width:64px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx2);font-weight:600;font-size:15px}
+.seg.g5{display:grid;grid-template-columns:repeat(5,minmax(0,64px))}
+.seg.g5 button{max-width:none;min-width:0}
+.seg button.on{background:var(--pri);border-color:var(--pri);color:var(--pritx)}
+.iz7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.iz7 .sub{text-align:center}
+.ip-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ip-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ip-svg{width:100%;height:auto;display:block}
+.ip-svg [data-tip]{cursor:pointer;outline:none}
+.ip-svg [data-tip]:focus-visible{stroke:var(--acc);stroke-width:2}
+.ip-ax{font-size:11px;fill:var(--mu)}
+.ip-lab{font-size:14px;font-weight:600;fill:var(--tx)}
+.ip-bl{font-size:10.5px;font-weight:600;fill:var(--tx2)}
+.ip-hero{gap:12px}
+.ip-h3{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.ip-h3>div{display:flex;flex-direction:column;gap:2px}
+.ip-arr{font-size:22px;color:var(--mu);padding-bottom:4px}
+.ip-k{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.ip-v{font-size:30px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.ip-v small{font-size:14px;font-weight:500;color:var(--mu)}
+.ip-chg{margin-left:auto;padding-left:16px;border-left:1px solid var(--line)}
+.ip-chg .ip-v{color:var(--acc)}
+.ip-tbl tbody tr.ip-row{cursor:pointer}
+.ip-tbl tbody tr.ip-row:hover,.ip-tbl tbody tr.ip-row.on{background:var(--card2)}
+.ip-tbl b{font-weight:600}
+.ip-d{color:var(--mu);font-size:12px;margin-left:4px}
+.ip-rb{border:none;background:none;padding:0;font-weight:600;color:var(--tx);font-size:13px}
+.ip-sr{position:absolute;left:-9999px}
+.ip-tbl tr.ip-open>td{text-align:left;white-space:normal;padding:16px;background:var(--card2)}
+.ip-det{display:flex;flex-direction:column;gap:16px;font-size:14px}
+.ip-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ip-tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ip-tv{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.ip-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.ip-det h2{margin:0 0 8px}
+.ip-days th,.ip-days td{padding:8px 10px}
+.iz-tbl.ip-days{min-width:420px}
+.ip-sc{display:flex;flex-direction:column;gap:8px}
+.ip-sc>div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.ip-scv{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.ip-dots{display:inline-flex;gap:4px}
+.ip-dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--mu);display:block}
+.ip-dots i.on{background:var(--acc);border-color:var(--acc)}
+.ip-say{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ip-say p,.ip-say ul{margin:0}
+.ip-say ul{padding-left:18px}
+.ip-say.q{border-color:var(--amber)}
+.ip-say.t{border-color:var(--pri)}
+.ip-dm{display:none}
+.ip-dm>div{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.ip-tip{position:fixed;z-index:80;display:none;background:var(--side);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;white-space:pre-line;box-shadow:0 6px 20px var(--shade);pointer-events:none;max-width:260px}
+.ip-det .ip-svg{max-width:680px}
+.backbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0;margin:-8px 0 -10px;display:flex}
+.backbar .btn{min-height:40px;font-size:14px;padding:0 16px}
+.pback{position:sticky;top:-18px;z-index:2;background:var(--side);padding:8px 0;margin:-8px 0 -6px}
+.pback .btn{min-height:40px;font-size:14px;padding:0 16px}
+#kapp{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#kapp[hidden]{display:none}
+body.kaon .toast{bottom:96px;z-index:60}
+.ka-card .seg button{min-width:34px;flex:1 1 34px}
+.ka-in{max-width:480px;margin:0 auto;padding:16px 14px 110px;display:flex;flex-direction:column;gap:14px}
+.ka-back{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin:-16px 0 -8px;display:flex}
+.ka-back .btn{min-height:40px;font-size:14px;padding:0 16px}
+.ka-wel{gap:14px;padding:20px 18px}
+.ka-welt{font-size:15px;line-height:1.6}
+.ka-well{margin:0;padding-left:18px;color:var(--tx2);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.ka-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px}
+.ka-hi{font-size:24px;font-weight:600;line-height:1.2}
+.ka-t{font-size:24px;margin:0}
+.ka-h{margin:6px 2px 0}
+.ka-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;color:var(--tx);text-align:left;width:100%}
+.ka-card h2{margin:0}
+.ka-card.ka-acc{border-color:var(--pri)}
+.ka-card.ka-must{border-color:var(--red);cursor:pointer}
+.ka-card.ka-must b{font-size:16px}
+.ka-card.ka-sm{padding:12px 14px}
+.ka-card .btn{align-self:stretch}
+.ka-card .acts .btn{flex:1 1 auto;align-self:auto}
+.ka-big{font-size:18px;font-weight:600;line-height:1.3}
+.ka-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ka-prog{display:flex;align-items:flex-end;gap:14px}
+.ka-prog>div{display:flex;flex-direction:column}
+.ka-num{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}.ka-num small{font-size:13px;color:var(--mu);font-weight:500}
+.ka-exl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ka-exl li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:baseline;font-size:14px}
+.ka-lab{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 6px;border-radius:7px;background:var(--chip);color:var(--chiptx);font-size:11px;font-weight:700}
+.ka-exn{display:flex;gap:8px;align-items:center;font-size:16px;min-width:0}
+.ka-meta{display:flex;flex-wrap:wrap;gap:6px}
+.ka-rir,.ka-yt{border:none;cursor:pointer;text-decoration:none}
+.ka-sets{display:flex;flex-direction:column;gap:6px}
+.ka-sh,.ka-set{display:grid;grid-template-columns:44px 1fr 1fr 64px;gap:8px;align-items:center}
+.ka-sh{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+.ka-sh.ka-c4,.ka-set.ka-c4{grid-template-columns:44px 1fr 1fr 64px}
+.ka-cv{text-align:center;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+.ka-ok{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--pritx);font-size:22px;font-weight:700;justify-self:center}
+.ka-ok.on{background:var(--pri);border-color:var(--pri)}
+.dn-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dn-ring{display:grid;grid-template-columns:1fr 130px 1fr;align-items:center;text-align:center}
+.dn-ring>div{display:flex;flex-direction:column;align-items:center}
+.dn-ring b{font-size:20px;font-variant-numeric:tabular-nums}
+.dn-ring svg{width:130px;height:130px}
+.dn-tr{fill:none;stroke:var(--line);stroke-width:10}
+.dn-pr{fill:none;stroke:var(--pri);stroke-width:10;stroke-linecap:round}
+.dn-pr.over{stroke:var(--amber)}
+.dn-n{font-size:26px;font-weight:700;fill:var(--tx)}
+.dn-l{font-size:10px;fill:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.dn-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.dn-bv{font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dn-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.dn-bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.dn-meal h2{margin:0}
+.dn-kc{font-weight:600;font-variant-numeric:tabular-nums;color:var(--tx2)}
+.dn-e{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:10px 0;color:var(--tx);min-height:52px}
+.dn-list .dn-e:last-child{border-bottom:none}
+.dn-er{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.dn-er .dn-e{border-bottom:none;flex:1;min-width:0}
+.dn-x{flex:none;width:44px;border:none;background:none;color:var(--mu);font-size:22px;line-height:1;margin-right:-8px}
+.dn-x:active{color:var(--red)}
+.ka-ver{text-align:center;font-size:11px;color:var(--mu);opacity:.7;padding:6px 0 0}
+.dn-e>span:first-child{display:flex;flex-direction:column;min-width:0}
+.dn-e b{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+.dn-e small{color:var(--mu);font-size:12px}
+.dn-ek{display:flex;flex-direction:column;align-items:flex-end;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dn-ek small{font-weight:400;font-size:10.5px}
+.dn-list{padding-top:4px;padding-bottom:4px}
+.dn-chips button{min-height:36px;padding:0 13px;font-size:13px}
+.rec-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 6px}
+.rec-sel select{min-height:44px;font-size:14px;padding:0 12px;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font-family:inherit}
+.rec-sel select:last-child{grid-column:1/-1}
+.dn-t4 button{padding:0 6px;font-size:13px}
+.dn-ir{display:grid;grid-template-columns:1fr 84px 30px 40px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.dn-ir label{font-size:14px;overflow-wrap:anywhere}
+.dn-ir input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);text-align:center;font-size:16px;font-weight:600;width:100%;color:var(--tx)}
+.dn-ir span{color:var(--mu);font-size:13px}
+.dn-prev{font-weight:600;padding:10px 12px;border-radius:10px;background:var(--card2);font-variant-numeric:tabular-nums}
+.np-wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:start}
+.np-wk>div{display:flex;flex-direction:column}
+.np-wk .ip-arr{display:none}
+.ka-tabs.dn-t4 button{padding:0 4px;font-size:12.5px;min-width:0;white-space:nowrap}
+.pf-attn{display:flex;flex-direction:column;gap:6px}
+.pf-attn button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--amber);background:var(--card);color:var(--tx);font-size:13.5px;font-weight:600}
+.pf-attn button.red{border-left-color:var(--red)}
+.pf-attn i,.pf-row i{font-style:normal;color:var(--mu);font-size:18px}
+.pf-ok{font-size:13px;color:var(--green);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.an{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.an h2{margin:0}
+.an-v{border-left:4px solid var(--line);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:2px}.an-v b{font-size:17px;line-height:1.3}
+.an-v.green{border-color:var(--green)}.an-v.amber{border-color:var(--amber)}.an-v.red{border-color:var(--red)}
+.an-n{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.an-n li{font-size:13.5px;padding-left:16px;position:relative;color:var(--tx2)}
+.an-n li:before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--mu)}.an-n li.amber:before{background:var(--amber)}.an-n li.red:before{background:var(--red)}.an-n li.red{color:var(--tx);font-weight:600}
+.an-ps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}body.dsk .an-ps{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.an-p{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--card2)}
+.an-p.da{border-color:var(--green)}.an-p.ne{opacity:.75}
+.an-t{font-size:15px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.an-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.an-b button{min-height:44px;min-width:64px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-weight:700;font-size:14px}
+.an-b button.on{background:var(--green);border-color:var(--green);color:var(--bg)}.an-b button.on.no{background:var(--mu);border-color:var(--mu)}.an-b button.lnk{border:none;background:none;color:var(--acc);padding:0 4px;font-weight:600}
+.an-ed{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.an-ed input{flex:1 1 90px;min-width:80px;max-width:220px;text-align:center;font-weight:700}.an-ed input[placeholder]{text-align:left;max-width:none}
+.an-st{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:20px;font-weight:700}
+.an-op{display:flex;flex-wrap:wrap;gap:6px;width:100%}.an-op button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:13px;text-align:left}
+.an-none{font-size:14px;color:var(--tx2)}
+.an-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}.an-f .sub{margin-right:auto}
+.an-msg{white-space:pre-wrap;font-size:14px;line-height:1.5}
+.an-todo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--amber);border-radius:12px;padding:10px 12px}.an-todo>span{display:flex;flex-direction:column;flex:1 1 200px;min-width:0}.an-todo small{font-size:12px;color:var(--mu)}
+.an-prev{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.an-pds{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}body.dsk .an-pds{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.an-pd{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.an-pd.bad{border-color:var(--amber)}
+.an-pdh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.an-pm ul{margin:2px 0 0;padding:0;list-style:none}.an-pm li{font-size:13px;color:var(--mu);line-height:1.5;overflow-wrap:anywhere}.an-pm li.ch{color:var(--tx)}.an-pm s{color:var(--mu)}
+.pr-l{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pr-r{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr 1.1fr;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13.5px;align-items:center}.pr-r:last-child{border-bottom:none}
+.pr-r>span{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}.pr-r .sub{font-size:11px}.pr-r b.green{color:var(--green)}.pr-r b.red{color:var(--red)}
+@media(max-width:520px){.pr-r{grid-template-columns:1fr 1fr 1fr}.pr-r>b{grid-column:1/-1}}
+.ish-mh [data-mrec]{white-space:nowrap;margin-left:auto;flex:none}
+@media(max-width:560px){.ish-mh{flex-wrap:wrap}.ish-mh input{flex:1 1 55%;min-width:0}}
+.vx-dd{border:1px solid var(--line);border-radius:10px;background:var(--card2)}.vx-dd>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 12px;cursor:pointer;font-size:14px}.vx-dd>summary::-webkit-details-marker{display:none}.vx-dd-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vx-dd-a{color:var(--mu);transition:transform .15s}.vx-dd[open] .vx-dd-a{transform:rotate(180deg)}.vx-dd-l{max-height:210px;overflow-y:auto;border-top:1px solid var(--line);padding:4px}.vx-dd-i{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;background:transparent;border:0;border-radius:8px;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}.vx-dd-i:hover{background:rgba(127,127,127,.12)}.vx-dd-i>i{flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--mu)}.vx-dd-i[data-on="1"]>i{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--card,#fff)}
+.kz-det{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:10px}.kz-det>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;cursor:pointer}.kz-det>summary::-webkit-details-marker{display:none}
+.kz-det>summary>span:first-child{display:flex;flex-direction:column}.kz-ed{color:var(--acc);font-weight:600;font-size:13px;white-space:nowrap}.kz-det[open]{padding-bottom:10px}.kz-det[open] .kz-ed{visibility:hidden}
+.ka-st{display:flex;align-items:center;justify-content:space-between;gap:10px}.ka-st>span{display:flex;flex-direction:column}.ka-st b{font-size:17px}
+.ka-minis.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
+.ka-ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ka-ph .av{width:64px;height:64px;font-size:20px}.ka-ph input{position:absolute;left:-9999px}.ka-ph .btn{height:40px;min-height:40px;display:inline-flex;align-items:center;align-self:center;flex:none}
+.tr-h{display:flex;align-items:center;gap:8px}.tr-av{width:28px;height:28px}
+#crpZ{padding:0;border:none;background:none;min-height:32px;width:100%;accent-color:var(--pri)}
+.crp{position:relative;overflow:hidden;border-radius:50%;margin:14px auto;background:#000;touch-action:none;cursor:grab;border:2px solid var(--pri)}.crp img{position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.mrec-l{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+.mrec-r{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--tx);padding:10px 12px;min-height:48px}.mrec-r b{font-size:14px}.mrec-r span{font-size:12.5px;color:var(--mu);line-height:1.4}
+.an-q{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.an-qr{display:grid;grid-template-columns:minmax(0,1fr) auto auto 14px;gap:10px;align-items:center;text-align:left;min-height:48px;padding:6px 12px;border:none;border-bottom:1px solid var(--line);background:none;color:var(--tx);font-size:14px}
+.an-qr:last-child{border-bottom:none}.an-qr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.an-qr i{font-style:normal;color:var(--mu)}.an-qr .sub{white-space:nowrap}
+.chip.amber{color:var(--amber)}.chip.green{color:var(--green)}
+@media(max-width:420px){.an-qr{grid-template-columns:minmax(0,1fr) auto 14px}.an-qr .sub{grid-column:1;grid-row:2}.an-qr .chip{grid-row:1/3;grid-column:2}.an-qr i{grid-row:1/3;grid-column:3}}
+.pf-goal{display:grid;grid-template-columns:1.25fr 1fr 1fr 16px;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--tx);min-height:56px}
+.pf-goal>span{display:flex;flex-direction:column;min-width:0;align-items:center;text-align:center}.pf-goal{padding-left:28px;flex:none;align-items:center}.pf-goal small{line-height:1.25}.pf-goal b{font-size:14px;font-weight:700;overflow-wrap:anywhere}.pf-goal small{font-size:11.5px;color:var(--mu)}.pf-goal i{font-style:normal;color:var(--mu);font-size:18px}
+.pf-goal.empty{grid-template-columns:1fr 16px;border-color:var(--pri)}.pf-goal:disabled{opacity:.6}
+.cj-ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cj-ch button{text-align:center;line-height:1.25;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx2);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cj-ch button.on{background:var(--pri);border-color:var(--pri);color:var(--pritx)}.cj-ch small{font-size:11.5px;font-weight:500;opacity:.85}.cj-ch.two button{flex:1}
+.cj-od{margin-top:10px;max-width:220px}
+.sub.amber{color:var(--amber)}
+.pf-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pf-tiles>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;min-width:0}
+.pf-tiles b{font-size:18px;font-variant-numeric:tabular-nums}
+.pf-tiles .sub{font-size:11.5px}
+.pf-tabs{display:flex;flex:none;gap:4px;overflow-x:auto;position:sticky;top:30px;z-index:2;background:var(--side);padding:6px 0;margin:0 -2px;scrollbar-width:none}
+.pf-tabs button{flex:1 0 auto;min-height:40px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--tx2);font-weight:600;font-size:13px}
+.pf-tabs button.on{background:var(--pri);border-color:var(--pri);color:var(--pritx)}
+.pf-body{display:flex;flex-direction:column;gap:12px}
+.pf-rows{display:flex;flex-direction:column}
+.pf-row{display:grid;grid-template-columns:92px 1fr 16px;gap:10px;align-items:center;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:11px 0;min-height:52px;color:var(--tx);font-size:13.5px}
+.pf-row:last-child{border-bottom:none}
+.pf-row>span:first-child{color:var(--mu)}
+.pf-row>span:nth-child(2){font-weight:600;display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.pf-row small{font-weight:400;color:var(--mu);font-size:12px}
+.tx-ed{flex:1 1 100%;display:flex;flex-direction:column;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.tx-q{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.tx-step{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--card2)}
+.tx-step button{width:40px;height:40px;border-radius:10px;border:none;background:var(--card);color:var(--tx);font-size:20px;font-weight:700}
+.tx-step button:disabled{opacity:.35}
+.tx-step span{display:flex;flex-direction:column;align-items:center;min-width:52px;line-height:1.1}
+.tx-step b{font-size:17px}
+.tx-step small,.tx-f small{font-size:10.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.tx-f{display:flex;flex-direction:column;gap:2px;flex:1 1 110px;min-width:0}
+.tx-f.tx-s{flex:0 0 84px}
+.tx-f input{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:0 10px;font-size:15px;font-weight:600;color:var(--tx);width:100%}
+.pf-mr{display:grid;grid-template-columns:1fr 44px 84px 44px 30px;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.pf-mr label{font-size:14px}
+.pf-mr input{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card2);text-align:center;font-size:17px;font-weight:700;width:100%;color:var(--tx);font-variant-numeric:tabular-nums}
+.pf-mr button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-weight:700;font-size:20px}
+.pf-mr span{font-size:12px;color:var(--mu)}
+.pf-ml{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.pf-ml input{width:22px;height:22px;flex:none;margin-top:1px}
+.pf-ml span{display:flex;flex-direction:column;min-width:0}
+.pf-ml b{font-size:13.5px;font-weight:600}
+.pf-ml small{font-size:12px;color:var(--mu);overflow-wrap:anywhere}
+.pf-det{border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin:8px 0}
+.pf-det summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;cursor:pointer}
+.pf-rep{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;padding:9px 12px;border-radius:12px;border:1px dashed var(--line);background:none;color:var(--tx2);font-size:13px;margin-top:6px}
+.pf-rep small{color:var(--acc);font-weight:600}
+.pf-mh{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:13px;color:var(--tx2)}
+.pf-mh.warn{border-left:4px solid var(--amber);color:var(--tx)}
+.pf-mh small{color:var(--mu)}
+.tf-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 20px;align-items:start}
+.tf-g{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);margin:8px 0 6px}
+.tf-grid{display:flex;flex-direction:column;gap:6px}
+.tf{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:0 14px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font:inherit}
+.tf:hover{border-color:var(--acc)}.tf-n{font-size:15px;font-weight:600}.tf-c{font-size:13px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.tf.mo{min-height:60px;padding:8px 14px}.tf.warn{border-style:dashed}.tf.warn .tf-n::after{content:" •";color:var(--warn,#d98a00)}
+@media (max-width:860px){.vm-btn{display:none}}
+body.dsk .cols{flex-wrap:nowrap}
+body.dsk .cols>.left.ds-left{flex:0 0 280px;position:sticky;top:12px;max-height:calc(100vh - 24px);gap:10px}
+.ds-list{display:flex;flex-direction:column;gap:4px;overflow:auto;min-height:0}
+.ds-u{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid transparent;background:none;color:var(--tx);text-align:left;min-height:52px}
+.ds-u:hover{background:var(--card)}.ds-u.on{background:var(--card);border-color:var(--acc)}
+.ds-u .av{width:34px;height:34px;font-size:12px}.ds-n{flex:1;min-width:0;font-weight:600;font-size:14px;display:flex;flex-direction:column}.ds-n small{font-weight:400;color:var(--tx2);font-size:12px}
+body.dsk .panel{flex:1 1 0;max-width:none;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:start}
+body.dsk .panel>*{grid-column:1/-1;min-width:0}
+body.dsk .panel>.pf-attn,body.dsk .panel>.pf-ok{grid-column:1}
+body.dsk .panel>.pf-tiles{grid-column:2}
+body.dsk .panel>.pf-attn:only-of-type{grid-column:1/-1}
+body.dsk .pf-tabs{display:none}
+body.dsk .pf-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.pf-sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:16px}
+.pf-sec.wide{grid-column:1/-1}
+.pf-sec>h3{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);margin:0}
+body.dsk .pf-sec .card{background:var(--card2)}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;align-items:start}
+.wk-d{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.wk-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.wk-h b{font-size:15px}.wk-h span{font-size:12px;color:var(--tx2);white-space:nowrap}
+.wk-x{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:2px 8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.wk-x:last-child{border-bottom:none}
+.wk-x>i{font-style:normal;font-weight:700;color:var(--acc);font-size:12px;padding-top:1px}
+.wk-x b{font-weight:600;overflow-wrap:anywhere}.wk-x small{display:block;color:var(--tx2);font-size:12px}
+.wk-x em{font-style:normal;color:var(--chiptx);background:var(--chip);border-radius:6px;padding:0 6px;font-size:11px;font-weight:600;white-space:nowrap}
+.wk-x a{color:var(--acc);font-size:12px;text-decoration:none;align-self:start}
+body.dsk .row>.tx-ed{flex:0 0 auto;flex-direction:row;align-items:flex-end;gap:12px;margin:0;padding:0;border:none}
+body.dsk .row>.tx-ed .tx-f{flex:0 0 120px}body.dsk .row>.tx-ed .tx-f.tx-s{flex:0 0 84px}
+body.dsk .row>.tx-ed .acts{flex-wrap:nowrap;gap:6px}
+.dt{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dt-h,.dt-r{display:grid;grid-template-columns:var(--dtc);gap:14px;align-items:center;padding:10px 16px}
+.dt-h{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.dt-r{width:100%;min-height:48px;border:none;border-top:1px solid var(--line);background:none;color:var(--tx);text-align:left;font-size:14px}
+.dt-r:hover{background:var(--card2)}.dt-r>span{min-width:0;overflow-wrap:anywhere}.dt-r b{font-weight:600}.dt-r .sub{font-size:13px}
+.dq{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+.dq-c{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ob-cols>.dq-c{margin-bottom:22px}.ob-cols>.dq-c>h2{margin:0}
+.dq-c .row{flex-wrap:wrap}
+body.dsk .ob-cols{columns:2;column-gap:18px}body.dsk .ob-cols>.dq-c{break-inside:avoid;margin-bottom:18px}
+body.dsk .np-last{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+body.dsk .np-attl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.ir-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.ir-nt{flex:1;min-width:150px;display:flex;flex-direction:column;text-align:center}.ir-nt b{font-size:16px}
+.ir{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+body.dsk .ir{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.ir-c{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ir-bigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ir-big{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ir-bv{font-size:32px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}.ir-bv small{font-size:14px;font-weight:500;color:var(--mu)}
+.ir-bd{display:flex;flex-direction:column}.ir-bd b{font-size:17px;color:var(--acc);font-variant-numeric:tabular-nums}
+.ir-t{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ir-r{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr);gap:8px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.ir-r:first-child{border-top:none}.ir-h{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.ir-r>span:nth-child(n+2){text-align:right}.ir-d{font-weight:600;color:var(--tx2)}.ir-d.green{color:var(--green)}.ir-d.amber{color:var(--amber)}
+.ir-det{border:1px solid var(--line);border-radius:12px;padding:2px 12px}.ir-det summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;cursor:pointer}
+.ir-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end;position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);z-index:3}
+.ir-tok{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px dashed var(--line);background:none;color:var(--tx);min-height:56px}
+.ir-tok>span{display:flex;flex-direction:column}.ir-tok i{font-style:normal;color:var(--tx2)}
+@media (max-width:480px){.ir-bv{font-size:26px}.ir-r{padding:9px 10px;font-size:13px}}
+.nx-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;scroll-margin-top:12px}
+.nx-seg{display:inline-flex;gap:4px}.nx-seg button{max-width:none;min-width:0;flex:none;padding:0 14px;min-height:40px}
+.nx{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:start}
+.nx-c{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:16px;min-width:0;scroll-margin-top:12px}
+.nx-c.red{border-left-color:var(--red)}.nx-c.amber{border-left-color:var(--amber)}.nx-c.green{border-left-color:var(--green)}
+.nx-c.on{grid-column:1/-1;border-color:var(--acc)}
+.nx-c.on>.ip-det{padding:0 14px 14px}
+.nx-h{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:none;border:none;color:var(--tx);padding:12px 14px;border-radius:16px}
+.nx-n{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.nx-n b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.nx-v{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;color:var(--tx2);font-variant-numeric:tabular-nums}.nx-v b{color:var(--tx)}
+.nx-p{font-weight:700;color:var(--tx);font-size:15px}
+.nx-svg{width:100%;height:78px;display:block}
+.nx-c.on .nx-svg{display:none}
+.ka-smc{border-color:var(--pri);gap:8px}.ka-smt{font-size:15px;line-height:1.5;white-space:pre-wrap}
+.ka-smx{display:flex;flex-direction:column;gap:2px;margin:4px 0;padding:8px 10px;border-left:3px solid var(--pri);background:var(--card2);border-radius:0 8px 8px 0;font-size:13.5px;white-space:pre-wrap}
+.nt-w{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.nt{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.nt th,.nt td{padding:8px 8px;text-align:center;border-top:1px solid var(--line);white-space:nowrap;vertical-align:top}
+.nt thead th{border-top:none;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tx2)}
+.nt tbody th{text-align:left;font-weight:600;font-size:13px}
+.nt td b{font-size:15px}.nt small{display:block;font-size:11px;color:var(--mu);font-weight:500}
+.nt td.up{background:color-mix(in srgb,var(--green) 14%,transparent)}.nt td.dn{background:color-mix(in srgb,var(--amber) 16%,transparent)}
+.nt-v{border-left:1px solid var(--line)}.nt small.up,.nt-leg .up{color:var(--green)}.nt small.dn,.nt-leg .dn{color:var(--amber)}
+.nt-leg{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nx-c.on>.ip-det{gap:10px;display:flex;flex-direction:column}
+@media (max-width:480px){.nt{font-size:13px}.nt th,.nt td{padding:7px 4px}.nt td b{font-size:14px}.nt thead th{font-size:10px;letter-spacing:0}}
+.sw-in{flex:0 0 100%;display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px;border:1px solid var(--acc);border-radius:14px;background:var(--card2)}
+.sw-in .list{gap:4px}.sw-in .row{min-height:44px;padding:8px 12px}
+body.dsk .row>.sw-in{order:9}
+.card.ucard{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;min-height:0}
+.ucard .av{flex:none}.uc-t{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.ucard .nm{font-size:16px}
+.ka-drow.ka-sosb{border-color:var(--red);gap:12px;justify-content:flex-start}.ka-drow.ka-sosb>span:first-child{flex:none}
+.sos-bdg{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:var(--bg);font-weight:800;font-size:13px;letter-spacing:.04em}
+.sos-intro{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55}
+.sos-l{display:flex;flex-direction:column;gap:8px}
+.sos-cats{display:flex;flex-wrap:wrap;gap:8px}.sos-cats .chip{min-height:40px;padding:0 14px;border:1px solid var(--line);cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+.sos-cats .chip.on{background:var(--pri);color:var(--pritx);border-color:var(--pri)}
+.sos-i{background:var(--card);border:1px solid var(--line);border-radius:14px}.sos-i.on{border-color:var(--acc)}
+.sos-q{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;background:none;border:none;color:var(--tx);text-align:left;font:inherit;font-size:15px;font-weight:600}
+.sos-q i{font-style:normal;font-size:20px;color:var(--tx2);flex:none}
+.sos-a{padding:0 14px 14px;font-size:15px;line-height:1.55;white-space:pre-wrap;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.sos-ask{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:8px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px}
+.ka-hint{font-size:13px;color:var(--tx2);background:var(--card2);border-left:3px solid var(--pri);border-radius:8px;padding:8px 10px}
+.ka-mini{display:flex;flex-direction:column;gap:4px;padding-left:52px;margin:-2px 0 6px}
+.ka-mini>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ka-ml{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+.ka-pl{color:var(--mu);font-weight:600}
+.ka-mini input{width:50px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:6px;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.ka-mini input::placeholder{color:var(--mu);font-weight:400;opacity:.8}
+.ka-mb{width:44px;height:44px;border-radius:12px;border:1.5px dashed var(--line);background:none;color:var(--tx2);font-size:20px;line-height:1}
+.ka-sub .ka-sn{background:none;color:var(--mu);font-size:13px}
+.ka-sub input{min-height:44px}
+.ka-vn{grid-column:span 2;font-size:13px;color:var(--tx2)}
+.ka-xb{margin-top:-2px}
+.mus{display:flex;justify-content:center;gap:18px}
+.mus figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 1 130px}
+.mus svg{width:100%;height:auto;max-height:250px}
+.mus figcaption{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.mu-b{fill:var(--line)}
+.mu{fill:var(--bg);opacity:.45}
+.mu.p{fill:var(--pri);opacity:1}
+.mu.s{fill:var(--pri);opacity:.42}
+.mus-leg{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--tx2);margin-top:6px}
+.mus-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--pri);margin-right:6px;vertical-align:-1px}
+.mus-leg i.s{opacity:.42}
+.ka-sn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--card2);font-weight:600}
+.ka-set input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:8px;text-align:center;font-size:17px;font-weight:600;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.ka-set input::placeholder{color:var(--mu);font-weight:400;opacity:.8}
+.ka-card textarea,.ka-card .f input{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);padding:10px 14px;width:100%;font-size:16px}
+.ka-fin{min-height:54px;font-size:16px;width:100%}
+.ka-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.ka-days button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--tx2);font-weight:600}
+.ka-days button.on{background:var(--pri);border-color:var(--pri);color:var(--pritx)}
+.ka-mac{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ka-mac>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
+.ka-mac b{font-size:15px;font-variant-numeric:tabular-nums}
+.sl-open{width:100%;margin-bottom:10px}
+.sl-top{margin:8px 2px 10px}
+.sl-card{gap:0}
+.sl-card h2{margin-bottom:4px}
+.sl-tip{font-size:12.5px;margin-bottom:6px;padding:6px 8px;border-left:3px solid var(--pri);background:var(--card2);border-radius:0 8px 8px 0}
+.sl-row{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 0;background:none;border:none;border-bottom:1px solid var(--line);color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.sl-row:last-child{border-bottom:none}
+.sl-box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--ghost,#8aa);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.sl-nm{flex:1;min-width:0}
+.sl-row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sl-row.on{opacity:.5}
+.sl-row.on .sl-nm,.sl-row.on b{text-decoration:line-through}
+.sl-row.on .sl-box{background:var(--pri);border-color:var(--pri);color:var(--pritx,#fff)}
+.sl-acts{margin:14px 0 6px}
+.sl-acts .btn{flex:1}
+.ka-items{display:flex;flex-direction:column}
+.ka-items>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ka-items>div:last-child{border-bottom:none}
+.ka-items b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ka-post{min-height:96px}
+.ka-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:end;background:var(--side);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:21}
+.ka-nav>button{position:relative;border:none;background:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:10.5px;font-weight:600;border-radius:12px;min-height:52px}
+.ka-nav>button.on{color:var(--acc)}
+.ka-nav .ic{width:22px;height:22px}
+.ka-fabw{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--mu);padding-bottom:6px}
+.ka-fab{width:58px;height:58px;border-radius:50%;border:4px solid var(--bg);background:var(--pri);color:var(--pritx);display:flex;align-items:center;justify-content:center;margin-top:-30px;box-shadow:0 6px 18px var(--shade)}
+.ka-fab .ic{width:26px;height:26px}
+.ka-fab.on{background:var(--acc);color:var(--bg)}
+.ka-dot{position:absolute;top:2px;right:18%;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:var(--bg);font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center}
+.ka-top{display:flex;justify-content:space-between;align-items:center}
+.ka-hello{display:flex;align-items:center;gap:12px;width:100%;border:none;background:none;color:var(--tx);text-align:left;padding:2px}
+.ka-hello>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}
+.ka-hello:disabled{opacity:1}
+.ka-hi2{font-size:20px;font-weight:600;line-height:1.25}
+.ka-chev{font-size:24px;color:var(--mu);line-height:1}
+.ka-minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ka-mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;color:var(--tx);text-align:left;min-width:0}
+.ka-mini svg{width:100%;height:46px;display:block}
+.ka-mini b{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ka-minie{height:46px;display:flex;align-items:center;font-size:11px;color:var(--mu)}
+.ka-mac.ka-3{grid-template-columns:repeat(3,1fr)}
+.ka-mac.ka-2{grid-template-columns:repeat(2,1fr)}
+.ka-gi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;text-align:left;color:var(--tx);min-height:64px}.ka-gi b{font-size:15px}.ka-gi i{font-style:normal;color:var(--acc)}.ka-gi.on{border-color:var(--pri)}
+.ka-gib{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.5}.ka-gib p{margin:6px 0 0;color:var(--tx2)}.ka-gib strong{color:var(--tx)}
+.ka-hist{gap:0;padding:6px 16px}
+.ka-hist>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ka-hist>div:last-child{border-bottom:none}
+.ka-hist>div>span:first-child{display:flex;flex-direction:column}
+.ka-hv{font-weight:600;font-variant-numeric:tabular-nums}
+.ka-hs{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.ka-bc{flex:0 0 78%;max-width:300px;min-height:84px;display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;color:var(--tx);text-align:left;scroll-snap-align:start}
+.ka-bc span{flex:1;padding:12px 14px;font-weight:600;font-size:14px;line-height:1.35;display:flex;align-items:center}
+.ka-bc img{width:84px;object-fit:cover;flex:none}
+.ka-drow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--tx);text-align:left}
+.ka-drow>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ka-drow.on{border-color:var(--pri)}
+.ka-drow.ka-rep{border-left:6px solid var(--pri)}
+.ka-exlist{gap:0;padding:4px 14px}
+.ka-exrow{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ka-exrow:last-child{border-bottom:none}
+.ka-exb{display:flex;gap:10px;align-items:flex-start;border:none;background:none;color:var(--tx);text-align:left;padding:0;width:100%}
+.ka-exb>span:last-child{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.ka-exm{display:flex;flex-wrap:wrap;gap:6px;padding-left:36px}
+.ka-tabs button{flex:1 1 0}
+.ka-pn{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ka-pn .btn{min-height:46px;padding:0 16px}
+.ka-dots{display:flex;gap:6px}
+.ka-dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mu);display:block}
+.ka-dots i.on{background:var(--acc);border-color:var(--acc)}
+.ka-timer{font-size:56px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;padding:14px 0}
+.ka-nt{display:flex;gap:12px;align-items:flex-start;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--tx);text-align:left;font-size:14px;line-height:1.45}
+.ka-nt>span:last-child{display:flex;flex-direction:column;gap:2px}
+.ka-ntd{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none;margin-top:5px}
+.ka-nt.new{border-color:var(--pri)}
+.ka-nt.new .ka-ntd{background:var(--acc)}
+.np-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.np-tile{gap:2px}
+.np-tile .ip-v{font-size:28px}
+.ip-v.np-g{color:var(--green)}.ip-v.np-a{color:var(--amber)}.ip-v.np-r{color:var(--red)}
+.ip-v.np-v{font-size:22px}
+.np-sum{font-size:14px;color:var(--tx);line-height:1.6}
+.np-st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--tx2);white-space:nowrap}
+.np-st.green{border-color:var(--green);color:var(--green)}.np-st.amber{border-color:var(--amber);color:var(--amber)}.np-st.red{border-color:var(--red);color:var(--red)}
+.np-att{align-items:center}
+.np-tb{cursor:pointer;text-align:left}
+.np-tb:hover{border-color:var(--acc)}
+.np-tb.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.np-adv{gap:10px;border-color:var(--pri)}
+.np-sm{display:flex;flex-direction:column;gap:8px}
+.np-sm>div{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.np-sm>div.done{opacity:.65}
+.np-msg{margin:4px 0;padding:8px 10px;border-left:3px solid var(--pri);background:var(--card2);border-radius:0 8px 8px 0;font-size:13px;white-space:pre-wrap}
+.np-hist{display:flex;flex-direction:column}
+.np-hist>div{display:grid;grid-template-columns:96px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline;font-variant-numeric:tabular-nums}
+.np-hist>div:last-child{border-bottom:none}
+.np-d{font-weight:600}
+.np-sets{display:flex;flex-wrap:wrap;gap:4px 14px}
+.np-sets small{color:var(--mu)}
+.np-le{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bl-list{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.bl-card{display:flex;align-items:stretch;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;width:100%;padding:0;text-align:left;color:var(--tx);min-height:112px}
+.bl-card:hover{border-color:var(--acc)}
+.bl-tx{flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.bl-t{font-size:16px;font-weight:600;line-height:1.3}
+.bl-card img,.bl-noimg{width:112px;flex:none;object-fit:cover;background:var(--card2)}
+.bl-noimg{display:flex;align-items:center;justify-content:center;color:var(--mu)}
+.bl-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip.bl-key{background:transparent;border:1px solid var(--red);color:var(--red)}
+.chip.bl-draft{background:transparent;border:1px dashed var(--mu);color:var(--mu)}
+.bl-post{max-width:760px;display:flex;flex-direction:column;gap:16px}
+.bl-cover{width:100%;max-height:420px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.bl-body{font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.bl-body p{margin:0 0 16px}
+.bl-body a{color:var(--acc)}
+.bl-prev{width:160px;height:100px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.f label.bl-file,.bl-file{color:var(--acc);font-weight:600;font-size:14px;cursor:pointer;position:relative;min-height:36px;display:inline-flex;align-items:center;text-transform:none;letter-spacing:0}
+.bl-file input{position:absolute;inset:0;opacity:0;width:100%;min-height:0;padding:0;cursor:pointer}
+.bl-file:focus-within{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.bl-chk{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.bl-chk input{width:20px;height:20px;accent-color:var(--pri)}
+.icon-btn.bl-del{color:var(--red)}
+.bl-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
+.bl-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bl-more{align-self:flex-start;border:none;background:none;padding:6px 0;color:var(--acc);font-weight:600;font-size:13px;text-decoration:underline;text-align:left;cursor:pointer}
+@media (max-width:860px){
+  .ip-g2,.ip-g3,.ip-two{grid-template-columns:1fr}
+  .np-tiles{grid-template-columns:1fr 1fr}
+  .np-tiles>.np-tile:first-child{grid-column:1/-1}
+  .np-hist>div{grid-template-columns:1fr auto}
+  .np-hist .np-sets{grid-column:1/-1;order:3}
+  .np-le{flex-direction:column;gap:0}
+  .iz7{grid-template-columns:1fr 1fr;gap:8px 12px}
+  .iz7>div{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:8px}
+  .iz7 .sub{text-align:left;font-size:13px}
+  .iz7 input{font-size:16px}
+  .ip-v{font-size:24px}
+  .ip-chg{margin-left:0;padding-left:0;border-left:none;flex-basis:100%}
+
+  .app{flex-direction:column;gap:10px;padding:8px;align-items:stretch}
+  .main{width:100%;max-width:100%}
+  .mainin,.cols,.cols>.left{min-width:0;max-width:100%}
+  .cols>.left{flex:1 1 100%}
+  .acts{row-gap:6px}
+  /* tabele izveštaja na telefonu: svaki red postaje kartica, bez pomeranja u stranu */
+  .iz-tblw.ip-ctw{border:none;background:none;overflow:visible}
+  .ip-ct{min-width:0;display:block}
+  .ip-ct thead{display:none}
+  .ip-ct tbody{display:flex;flex-direction:column;gap:10px}
+  .ip-ct tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .ip-ct tbody tr.on{border-color:var(--acc);background:var(--card)}
+  .ip-ct tbody th,.ip-ct tbody td{display:block;padding:0;border:none;text-align:left;white-space:normal;font-size:14px}
+  .ip-ct tbody th{grid-column:1/-1;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ip-ct .ip-d{display:block;margin-left:0}
+  .ip-ct tbody td[data-l]::before{content:attr(data-l);display:block;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+  .ip-ct tbody td.ip-tg{grid-column:1/-1;text-align:center;color:var(--acc);font-weight:600;font-size:13px;padding-top:4px;border-top:1px solid var(--line)}
+  .ip-ct tbody td.ip-tg::after{content:attr(data-t)}
+  .ip-ct tbody tr.ip-open{display:block;padding:14px}
+  .ip-ct tbody tr.ip-open>td{display:block;padding:0;background:none}
+  .ip-rb{font-size:15px}
+  .ip-dt{display:none}
+  .ip-dm{display:flex;flex-direction:column;gap:6px}
+  .ip-tiles{grid-template-columns:1fr 1fr}
+  .ip-sc>div{flex-wrap:wrap}
+  .foot{justify-content:stretch}
+  .ip-det .foot .btn{flex:1 1 auto}
+
+  .side{position:static;flex:none;width:100%;min-height:0;padding:12px}
+  .logo{padding:2px 6px 10px}
+  .nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .nav button{white-space:nowrap;flex:none}
+.nav{scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav.nav-more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+.nav.nav-less{-webkit-mask-image:linear-gradient(to left,#000 82%,transparent);mask-image:linear-gradient(to left,#000 82%,transparent)}
+.nav.nav-more.nav-less{-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent)}
+  .panel{position:fixed;inset:0;max-width:none;border-radius:0;z-index:40;overflow:auto}
+  .pback{top:-18px}
+  h1{font-size:22px}
+  .two{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="ish.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo">BODY TRANSFORM<small>Admin panel</small></div>
+    <nav class="nav" id="nav" aria-label="Glavni meni"></nav>
+  </aside>
+  <main class="main"><div class="mainin" id="main"></div>
+<section id="ishWrap" hidden>
+<button type="button" id="ishTopBack" class="ghost small" onclick="goBack()" style="display:none;margin:0 0 10px;padding:10px 14px;font-size:14px">← Nazad</button>
+<div class="unibar" id="uniNav"><button data-u="plan" class="on">Novi plan</button><button data-u="planovi">Sačuvani</button><button data-u="namirnice">Namirnice</button><button data-u="recepti">Recepti</button></div>
+<div class="view on" id="is-novi">
+  <div class="ish-panel st-form" id="ishFormBox">
+    <div class="st-head"><button type="button" class="do-b" id="stBack" aria-label="Nazad na klijenta i makrose" hidden>←</button><div class="tt"><h3 id="stName">Novi plan ishrane</h3><p id="stSub">Klijent i makrosi</p></div><button type="button" class="ghost small" id="ishReset">Očisti</button></div>
+    <div class="st-prog" id="stProg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="ishS1">
+      <div class="st-card">
+    <div class="grid2">
+      <div><label>Klijent</label><input id="ishClient" list="ishClientList" placeholder="Ime i prezime"><datalist id="ishClientList"></datalist></div>
+      <div><label>Trener</label><select id="ishTrainer"></select></div>
+    </div>
+    <div id="ishSrc"></div>
+        <details class="st-link"><summary>Stari Google upitnik (samo za prenete klijente)</summary>
+        <div class="ish-qrow" style="display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:8px"><input id="ishQSearch" placeholder="🔍 Traži po imenu"><select id="ishQ"><option value="">Učitavam upitnike...</option></select></div></details>
+        <div id="ishPrevPlans"></div>
+      </div>
+      <div class="st-card st-mac"><h4>Makrosi za dan</h4>
+      <div class="ish-mac">
+        <div><label>kcal</label><input id="ishK" type="number" inputmode="numeric"></div>
+        <div><label>Proteini g</label><input id="ishP" type="number" inputmode="numeric"></div>
+        <div><label>UH g</label><input id="ishC" type="number" inputmode="numeric"></div>
+        <div><label>Masti g</label><input id="ishF" type="number" inputmode="numeric"></div>
+      </div>
+      <div class="hint" id="ishIrMac" style="display:none;border-left:3px solid var(--amber,#d99a1c);padding-left:8px;margin:6px 0"></div>
+      <div class="hint" id="ishMacHint">Tolerancija: P, UH i M ±10 g, kcal ±50.</div>
+      <div class="chips" id="ishSplit" style="margin-top:6px"></div>
+        <details class="st-link" id="ishTdeeBox"><summary>Kalkulator kalorija (TDEE)<span id="tdSum"></span></summary>
+      <div class="ish-mac">
+        <div><label>Pol</label><select id="tdSex"><option value="z">Žena</option><option value="m">Muškarac</option></select></div>
+        <div><label>Godine</label><input id="tdAge" type="number" inputmode="numeric"></div>
+        <div><label>Visina cm</label><input id="tdH" type="number" inputmode="numeric"></div>
+        <div><label>Težina kg</label><input id="tdW" type="number" inputmode="decimal"></div>
+      </div>
+      <div class="grid2">
+        <div><label>Aktivnost</label><select id="tdAct"><option value="1.2">Sedeći, bez treninga</option><option value="1.375" selected>Lako: 1 do 3 treninga, malo koraka</option><option value="1.55">Umereno: 3 do 5 treninga ili 8 do 10 hiljada koraka</option><option value="1.725">Visoko: 6 do 7 treninga ili fizički posao</option><option value="1.9">Veoma visoko: sportista, težak fizički rad</option></select></div>
+        <div><label>Cilj</label><select id="tdGoal"><option value="-0.25">Agresivan deficit (-25%)</option><option value="-0.2" selected>Deficit (-20%)</option><option value="-0.15">Blag deficit (-15%)</option><option value="0">Održavanje</option><option value="0.1">Suficit (+10%)</option></select></div>
+      </div>
+      <div class="grid2">
+        <div><label>Proteini g po kg</label><select id="tdPkg"><option>1.6</option><option selected>1.8</option><option>2.0</option><option>2.2</option></select></div>
+        <div><label>Masti % kalorija</label><select id="tdFpct"><option value="0.25">25%</option><option value="0.3" selected>30%</option><option value="0.35">35%</option></select></div>
+      </div>
+      <div class="hint" id="tdOut">Popuni pol, godine, visinu i težinu.</div>
+      <div class="actions" style="margin-top:8px"><div class="spacer"></div><button class="ghost small" id="tdApply">Prebaci u makrose ↓</button></div>
+        </details>
+      </div>
+      <div class="st-card" id="stQCard"><h4>Iz upitnika</h4><div id="ishQBox"></div></div>
+      <div class="st-card"><h4>Zdravlje</h4><div class="chips" id="ishZdr"></div>
+        <select id="ishIR" style="display:none"><option value="0">Ne</option><option value="1">Da</option></select>
+        <select id="ishHashi" style="display:none"><option value="0">Ne</option><option value="1">Da (pravila za štitnu žlezdu)</option></select>
+        <select id="ishAnem" style="display:none"><option value="0">Ne</option><option value="1">Da (pravila za gvožđe)</option></select>
+        <div class="hint" id="ishHashiHint" style="display:none"></div>
+        <div class="hint" id="ishAnemHint" style="display:none"></div>
+      </div>
+      <button type="button" class="primary st-big" id="stNext">Dalje, sastav plana</button>
+    </div>
+    <div id="ishS2">
+      <div class="st-card"><h4 id="stMixT">Koliko dana da napravim</h4>
+        <div class="mixbox" id="mixBox">
+          <div class="mixrow"><div class="mixl"><b>Novi dani</b><span class="hint">Aplikacija ih sastavlja iz recepata, Claude samo kad mora</span></div><div class="stp"><button type="button" data-mx="-" aria-label="Manje">−</button><input id="ishDays" type="number" inputmode="numeric" min="0" max="14" value="5" aria-label="Broj novih dana"><button type="button" data-mx="+" aria-label="Više">+</button></div></div>
+          <div class="mixrow"><div class="mixl"><b>Naši šabloni <span class="mixn" id="mixStdN">0</span></b><span class="hint" id="mixStdL"></span></div><button type="button" class="ghost small" data-mx="std">Izaberi</button></div>
+          <div class="mixlist" id="mixStd" hidden></div>
+          <details class="st-link" id="mixMore"><summary>Više opcija: porodični ručak, ultra brzi, ručno</summary>
+          <div class="mixrow"><div class="mixl"><b>Porodični ručak</b><span class="hint" id="mixFamL">Tradicionalno jelo za ručak, ostali obroci brzi i jednostavni</span></div><div class="stp"><button type="button" data-mx="f-" aria-label="Manje">−</button><input id="ishFam" type="number" inputmode="numeric" min="0" max="7" value="0" aria-label="Broj dana sa porodičnim ručkom"><button type="button" data-mx="f+" aria-label="Više">+</button></div></div>
+          <div class="mixrow"><div class="mixl"><b>Ultra brzi <span class="mixn" id="mixBrziN">0</span></b><span class="hint" id="mixBrziL"></span></div><button type="button" class="ghost small" data-mx="brzi">Izaberi</button></div>
+          <div class="mixlist" id="mixBrzi" hidden></div>
+          <div class="mixrow"><div class="mixl"><b>Ručno</b><span class="hint">Prazan dan koji trener sam puni receptima i namirnicama</span></div><div class="stp"><button type="button" data-mx="m-" aria-label="Manje">−</button><input id="ishMan" type="number" inputmode="numeric" min="0" max="7" value="0" aria-label="Broj ručnih dana"><button type="button" data-mx="m+" aria-label="Više">+</button></div></div>
+          <label class="hint" style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer"><input type="checkbox" id="ishNoAi" style="width:auto;margin:0"> Bez Claude-a, dane pravi samo aplikacija</label>
+          </details>
+          <div class="mixsum" id="mixSum"></div>
+          <div class="hint" id="mixHow" style="display:none;margin-top:6px"></div>
+        </div>
+        <div class="hint" id="uniHint"></div>
+      </div>
+      <div class="st-card"><h4>Podešavanja</h4>
+        <details class="st-set" id="stSet"><summary><span id="stSetSum"></span><b>Izmeni</b></summary>
+    <div class="ai-only"><label>Tip ishrane za Claude dane</label><select id="ishDiet"></select></div>
+    <div class="ai-only"><div id="ishDayDiets" class="ish-dd" style="display:none"></div></div>
+    <div class="ish-r3">
+      <div><label>Pol <span class="hint" id="ishSexHint"></span></label><select id="ishSex"><option value="">Izaberi</option><option value="z">Žena</option><option value="m">Muškarac</option></select></div>
+      <div><label>Težina kg</label><input id="ishKg" type="number" inputmode="decimal" placeholder="kg"></div>
+      <div class="ai-only"><label>Whey protein</label><select id="ishWhey"><option value="da">Da</option><option value="ne">Ne</option></select></div>
+    </div>
+    <div class="ish-r2">
+      <div class="ai-only"><label>Budžet</label><select id="ishBudget"><option value="std">Standardno, skupo najviše jednom</option><option value="eko">Ekonomično, bez skupih namirnica</option><option value="free">Bez ograničenja</option></select></div>
+      <div class="ai-only"><label>Ponavljanje jela</label><select id="ishRep"><option value="0">Svaki dan drugačije</option><option value="1">Doručak i užine mogu da se ponavljaju</option></select></div>
+    </div>
+    <div class="ish-r2">
+      <div><label>Doručak</label><select id="ishBf"><option value="">Svejedno</option><option value="slan">Samo slan (ne jede sladak)</option><option value="sladak">Voli sladak</option></select></div>
+      <div><label>Gluten</label><select id="ishGluten"><option value="norm">Normalno</option><option value="manje">Smanjeno (najviše 1 obrok dnevno)</option><option value="bez">Bez glutena</option></select></div>
+
+    </div>
+    <div class="ai-only"><label>Obroci u danu</label>
+    <div class="chips" id="ishSlots"></div></div>
+        </details>
+      </div>
+      <div class="st-card"><details class="st-set" id="stNoteBox" open><summary><span id="stNoteSum">Smernice trenera</span><b>Izmeni</b></summary>
+        <div class="hint" style="margin:2px 0 6px">Pamte se uz klijenta i važe kao pravilo.</div>
+        <textarea id="ishNote" rows="5" placeholder="Sve što ste dogovorili sa klijentom, npr.&#10;- voli jednostavne obroke, najviše 3 do 4 namirnice po obroku&#10;- doručak isti svaki dan (ovsena kaša), ručak nosi na posao pa bez kuvanja ujutru&#10;- trening utorak i četvrtak u 19h, večera posle treninga&#10;- ne jede ribu, voli pastrmku i heljdu&#10;- petkom 1 Mars posle treninga"></textarea>
+    <div class="hint" id="ishBanInfo" style="display:none;border-left:3px solid var(--red,#d9534f);padding-left:8px;margin:6px 0"></div>
+    <div class="ish-smbar"><span class="hint" id="ishSmInfo"></span><div class="spacer" style="flex:1"></div><button type="button" class="ghost small" id="ishSmQ" title="Prebaci raspored i trenutnu ishranu iz upitnika u smernice, da ih izmeniš i odobriš">+ Iz upitnika</button><button type="button" class="ghost small" id="ishSmSave">Sačuvaj smernice</button></div>
+      </details></div>
+      <div id="ishTplBox" style="display:none"></div>
+      <div class="actions st-acts"><button class="ghost" id="ishStop" style="display:none">Stop</button><button class="primary st-big" id="ishGen">Generiši plan</button><button class="ghost" id="ishTplAdd" style="display:none">Dodaj u otvoren plan</button><button class="primary" id="ishTplGo" style="display:none">Napravi plan iz šablona</button></div>
+    </div>
+  </div>
+  <div class="ish-prog" id="ishProg"></div>
+  <div id="ishDraft"></div>
+</div>
+<div class="view" id="is-planovi">
+  <div class="toolbar"><input id="ishPlanSearch" placeholder="Pretraži klijenta..."></div>
+  <div class="list" id="ishPlanList"></div>
+</div>
+<div class="view" id="is-namirnice">
+  <div class="toolbar"><input id="ishFoodSearch" placeholder="Pretraži namirnice..."><select id="ishFoodCat"></select><button class="ghost small" id="ishFoodPhoto">📷 Iz deklaracije</button><input type="file" id="ishFoodFile" accept="image/*" style="display:none"></div>
+  <div class="hint" style="margin:-4px 0 8px">Vrednosti su na 100 g sirove namirnice, UH bez vlakana. „U generatoru” znači da Claude sme da je bira kad pravi plan.</div>
+  <div class="twrap"><table class="t" id="ishFoodTable"></table></div>
+  <div class="more" id="ishFoodMore"></div>
+</div>
+<div class="view" id="is-recepti">
+  <div class="toolbar"><input id="ishRecSearch" placeholder="Pretraži recepte..."><select id="ishRecTag"></select></div>
+  <div class="list" id="ishRecList"></div>
+</div>
+<div class="modal-bg" id="mForm"><div class="modal">
+  <h3 id="mFormTitle"></h3>
+  <div id="mFormBody"></div>
+  <div class="actions"><button class="ghost" id="mFormDel" style="color:var(--red)">Obriši</button><div class="spacer"></div><button class="ghost" id="mFormCancel">Otkaži</button><button class="primary" id="mFormSave">Sačuvaj</button></div>
+</div></div>
+</section></main>
+</div>
+<div id="kapp" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>window.BTV='5.12. u 13:40';</script>
+<script src="treninzi.js"></script>
+<script src="upitnik.js"></script>
+<script src="izvestaji.js"></script>
+<script src="izpregled.js"></script>
+<script src="napredak.js"></script>
+<script src="dnevnik.js"></script>
+<script src="cilj.js"></script>
+<script src="analiza.js"></script>
+<script src="prenos.js"></script>
+<script src="profil.js"></script>
+<script src="klijentapp.js"></script>
+<script src="blog.js"></script>
+<script src="sos.js"></script>
+<script>
+// ================= helpers =================
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pad=n=>String(n).padStart(2,'0');
+const toStr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayStr=()=>toStr(new Date());
+const parseD=s=>{ const [y,m,d]=(s||'').split('-').map(Number); return new Date(y,m-1,d); };
+const dayDiff=(a,b)=>Math.round((parseD(b)-parseD(a))/86400000);
+const dmy=s=>s?`${parseD(s).getDate()}.${pad(parseD(s).getMonth()+1)}.${parseD(s).getFullYear()}.`:'';
+const normS=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'dj');
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'?';
+const DAYS=['nedeljom','ponedeljkom','utorkom','sredom','četvrtkom','petkom','subotom'];
+const DAYN=['Nedelja','Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota'];
+let toastT; function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>e.classList.remove('on'),2200); }
+const IC={
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  train:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',
+  food:'<path d="M4 18h16M5 18a7 7 0 0114 0M12 8V6"/>',
+  rep:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  evid:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+  blog:'<path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01"/>',
+  bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>',
+  monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0114 0"/><path d="M16 5a3.5 3.5 0 010 7M18 14a7 7 0 014 6"/>'
+};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
+
+// ================= state =================
+let db=null, user=null, canWrite=true, meName='', status='';
+let klijenti=[], grupe=[], cfg={trainers:['Milan','Boki','Milko','Stefan']};
+let loaded={klijenti:false,grupe:false};
+let route={v:'home',list:null}, selId=null, q='';
+const NAV=[['home','Početna','home'],['treninzi','Treninzi','train'],['ishrana','Ishrana','food'],['izvestaji','Izveštaji','rep'],['evidencija','Evidencija','evid'],['blog','Blog','blog'],['sos','Milan SOS','help'],['obavestenja','Obaveštenja','bell'],['podesavanja','Podešavanja','gear']];
+const SOON={
+  treninzi:['Faza 2','Baza vežbi, šabloni treninga i sastavljanje treninga sa tipom serije po vežbi (standardne, superserija, klaster, myo-reps, drop set, mehanički drop set, rest-pause, izometrija).','Uvodna nedelja sa manje volumena i dodela programa jednom klijentu ili celoj grupi, uz izmene po klijentu.'],
+  ishrana:['Faza 3','Plan ishrane kakav sada pravimo u Evidenciji: pravila porcija, šabloni, Hashimoto, anemija, PDF.','Baza namirnica i vaši recepti, sa ručnim dodavanjem i izmenama.'],
+  izvestaji:['Faza 4','Pregled izveštaja svih klijenata na jednom mestu, sa oznakom ko nije poslao.','Izveštaj po klijentu: prosečna masa, obim, readiness, napredak na treningu, subjektivni osećaj i motivaciona pitanja. Kasnije i AI predlog izmena koji trener potvrđuje.'],
+  evidencija:['Faza 5','Black Friday, članarine i rate, prodaja i finansije kao poseban odeljak.','Do tada sve ostaje u postojećoj aplikaciji Evidencija, koja radi kao i do sada.'],
+  blog:['Faza 6','Objave za klijente: naslov, slika, tekst, vreme čitanja.',''],
+  obavestenja:['Faza 6','Obaveštenja za trenere: istek članarine, pristigao izveštaj, propušten izveštaj.','']
+};
+function viewPref(){ let v='auto'; try{ v=localStorage.getItem('bt_view')||'auto'; }catch(e){} return v==='dsk'||v==='tel'?v:'auto'; }
+function dskOn(){ const v=viewPref(); return v==='dsk'||(v==='auto'&&window.innerWidth>=1100); }
+function setView(v){ try{ localStorage.setItem('bt_view',v); }catch(e){} window.__view=v; render(); }
+let dskLast=null; window.addEventListener('resize',()=>{ clearTimeout(window.__rz); window.__rz=setTimeout(()=>{ if(dskOn()!==dskLast) render(); },150); });
+function theme(){ let t='dark'; try{ t=localStorage.getItem('bt_theme')||'dark'; }catch(e){} return t==='light'?'light':'dark'; }
+function setTheme(t){ document.documentElement.dataset.theme=t; try{ localStorage.setItem('bt_theme',t); }catch(e){} render(); }
+document.documentElement.dataset.theme=theme();
+
+// ================= data =================
+async function saveDoc(coll,id,data,local){ if(db){ if(id) await db.doc(coll+'/'+id).set(data); else { const r=await db.collection(coll).add(data); return r.id; } } else { if(id){ const i=local.findIndex(x=>x.id===id); if(i>=0) local[i]={id,...data}; } else { const nid='local_'+Date.now()+Math.random().toString(36).slice(2,7); local.push({id:nid,...data}); render(); return nid; } render(); } return id; }
+async function delDoc(coll,id,local){ if(db) await db.doc(coll+'/'+id).delete(); else { const i=local.findIndex(x=>x.id===id); if(i>=0) local.splice(i,1); render(); } }
+function plainDoc(d){ let x=d.data(); try{ x=JSON.parse(JSON.stringify(x)); }catch(e){ console.error(e); } return {id:d.id,...x}; }
+function sub_(coll,setter){ db.collection(coll).onSnapshot(s=>{ setter(s.docs.map(plainDoc)); loaded[coll]=true; checkLoaded(); render(); },e=>{ console.error(coll,e); loaded[coll]=true; checkLoaded(); render(); }); }
+let loadTimer; function checkLoaded(){ if(loaded.klijenti&&loaded.grupe){ clearTimeout(loadTimer); status=canWrite?'':'Imaš pregled, ali ne i unos. Traži pristup za izmene.'; } }
+async function init(){
+  render();
+  loadTimer=setTimeout(()=>{ status='Podaci se još učitavaju ili nisu dostupni.'; render(); },10000);
+  try{ const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]); db=d; user=u;
+    if(u){ try{ const w=await u.can('data.write'); if(w===false) canWrite=false; }catch(e){} try{ const me=await u.me(); meName=(me&&me.name||'').split(' ')[0]; }catch(e){} } }catch(e){ console.error(e); }
+  if(!db){ clearTimeout(loadTimer); loaded.klijenti=loaded.grupe=true; status='Baza nije dostupna u ovom prikazu, unosi se neće sačuvati.'; render(); return; }
+  sub_('klijenti',v=>klijenti=v); sub_('grupe',v=>grupe=v); trenInit(); izInit(); blInit(); napInit(); sosInit(); kaInit(); if(window.ishSubs) ishSubs();
+  db.doc('settings/app').onSnapshot(s=>{ if(s.exists){ const d=JSON.parse(JSON.stringify(s.data())); cfg={...cfg,...d,trainers:(Array.isArray(d.trainers)&&d.trainers.length)?d.trainers:cfg.trainers}; } render(); },e=>console.error(e));
+}
+
+// ================= logic =================
+function memb(k){ if(!k.mTo) return {cls:'',txt:'Bez upisane članarine',days:null}; const d=dayDiff(todayStr(),k.mTo); if(d<0) return {cls:'red',txt:'Članarina istekla '+dmy(k.mTo),days:d}; if(d<=14) return {cls:'amber',txt:'Članarina ističe '+dmy(k.mTo),days:d}; return {cls:'',txt:'Članarina ističe '+dmy(k.mTo),days:d}; }
+const eur=n=>Math.round(+n||0).toLocaleString('sr-RS')+' €';
+function payCalc(k){ const ps=Array.isArray(k.pays)?k.pays:[]; const paid=ps.filter(p=>p.paid).reduce((s,p)=>s+(+p.amount||0),0); const price=+k.price||0; const open=ps.filter(p=>!p.paid&&(+p.amount||0)>0); const next=open.filter(p=>p.date).sort((a,b)=>a.date.localeCompare(b.date))[0]||null; const days=next?dayDiff(todayStr(),next.date):null; return {paid,price,rest:Math.max(0,price-paid),next,days,has:price>0||ps.length>0}; }
+function dueTxt(d){ return d<0?'kasni '+(-d)+' d.':d===0?'dospeva danas':'za '+d+' d.'; }
+const ofType=t=>klijenti.filter(k=>!k.arch&&(k.type||'ind')===t);
+const inGroup=g=>klijenti.filter(k=>!k.arch&&(k.groups||[]).includes(g));
+const bivsi=()=>klijenti.filter(k=>k.arch);
+function listUsers(){ const l=route.list; let a= l==='ind'?ofType('ind'): l==='sam'?ofType('sam'): l==='biv'?bivsi(): inGroup(l.slice(2)); return a.slice().sort((a,b)=>normS(a.name).localeCompare(normS(b.name))); }
+function hit(k){ if(!q) return true; const t=normS([k.name,k.email,k.tel,k.ig,k.trainer].join(' ')); return normS(q).split(/\s+/).every(w=>t.includes(w)); }
+// istorija kretanja: dugme Nazad vraća na prethodni ekran
+let navStack=[], navKey='', navSnap=null, navBack=false;
+function navState(){ return {route:{...route},selId,iz:{cid:iz.cid,open:iz.open,q:iz.q},izEdit:!!iz.edit,np:{...np},blOpen:bl.open,tv:{view:tv.view,kind:tv.kind,id:tv.id,folder:tv.folder,day:tv.day}}; }
+function navKeyOf(x){ const v=x.route.v; return [v,x.route.list,x.selId,v==='izvestaji'?x.iz.cid+'|'+x.izEdit:'',v==='napredak'?x.np.cid:'',v==='blog'?x.blOpen:'',v==='treninzi'?x.tv.view+'|'+x.tv.kind+'|'+x.tv.id:''].join('~'); }
+function navCan(){ if(route.v==='upitnik'||(route.v==='treninzi'&&tv.edit)) return false; if(selId) return true; const top=NAV.some(n=>n[0]===route.v)&&!(route.v==='izvestaji'&&iz.cid)&&!(route.v==='treninzi'&&tv.view&&tv.view!=='home')&&!(route.v==='blog'&&bl.open); return !top; }
+function goBack(){ const cur=navKeyOf(navState()); let x; do{ x=navStack.pop(); }while(x&&navKeyOf(x)===cur); navBack=true; if(!x){ route={v:'home',list:null}; selId=null; } else { route=x.route; selId=x.selId; iz={...iz,...x.iz,edit:null}; np=x.np; bl.open=x.blOpen; tv={...tv,...x.tv,edit:false,draft:null}; } render(); window.scrollTo(0,0); }
+function go(v,list){ try{ window.__prevRoute={v:route&&route.v,list:route&&route.list,selId:selId,at:Date.now()}; }catch(e){} route={v,list:list||null}; selId=null; q=''; render(); window.scrollTo(0,0); }
+
+// ================= render =================
+function render(){
+  dskLast=dskOn(); document.body.classList.toggle('dsk',dskLast);
+  $('nav').innerHTML=NAV.map(([k,n,i])=>`<button data-nav="${k}" class="${(route.v===k||(k==='home'&&route.v==='list')||(k==='treninzi'&&route.v==='napredak'))?'on':''}">${ic(i)}<span>${n}</span>${k==='izvestaji'&&izPending().length?`<span class="badge">${izPending().length}</span>`:''}${k==='obavestenja'&&obCount()?`<span class="badge">${obCount()}</span>`:''}</button>`).join('');
+  navFix();
+  { const x=navState(), key=navKeyOf(x); if(key!==navKey){ if(navSnap&&!navBack){ navStack.push(navSnap); if(navStack.length>40) navStack.shift(); } navKey=key; } navSnap=x; navBack=false; }
+  const m=$('main'); const ae=document.activeElement; const kid=ae&&ae.dataset&&ae.dataset.keep&&m.contains(ae)?ae.id:null; const kpos=kid?ae.selectionStart:null;
+  m.innerHTML=(navCan()?`<div class="backbar"><button class="btn ghost small" data-act="back">← Nazad</button></div>`:'')+( route.v==='home'?vHome(): route.v==='list'?vList(): route.v==='podesavanja'?vSet(): route.v==='treninzi'?vTren(): route.v==='ishrana'?topBar('<span class="ish-h1">Ishrana</span>',''): route.v==='upitnik'?vUpit(): route.v==='izvestaji'?vIzv(): route.v==='blog'?vBlog(): route.v==='sos'?vSos(): route.v==='napredak'?vNap(): route.v==='obavestenja'?vObav(): vSoon(route.v));
+  { const w=$('ishWrap'), on=route.v==='ishrana'; if(w.hidden===on){ w.hidden=!on; if(on&&window.ishShow) ishShow(); } }
+  if(kid){ const e=$(kid); if(e){ e.focus(); try{ e.setSelectionRange(kpos,kpos); }catch(_){} } }
+  kaRender();
+}
+function navFix(){ const n=$('nav'); if(!n) return; const on=n.querySelector('.on'); if(on&&n.scrollWidth>n.clientWidth+4) n.scrollLeft=Math.max(0,on.offsetLeft-n.offsetLeft-(n.clientWidth-on.offsetWidth)/2); navEdge(); if(!n.__sc){ n.__sc=1; n.addEventListener('scroll',navEdge,{passive:true}); } }
+function navEdge(){ const n=$('nav'); if(!n) return; const more=n.scrollLeft+n.clientWidth<n.scrollWidth-6, less=n.scrollLeft>6; n.classList.toggle('nav-more',more); n.classList.toggle('nav-less',less); }
+function topBar(title,crumb,acts){ return `<div><div class="crumb">${crumb||''}</div><div class="top"><h1>${title}</h1><div class="acts">${acts||''}<button class="icon-btn vm-btn" data-act="viewMode" title="${dskOn()?'Prikaz za računar. Klikni za prikaz kao na telefonu.':'Prikaz kao na telefonu. Klikni za prikaz za računar.'}" aria-label="${dskOn()?'Prebaci na prikaz kao na telefonu':'Prebaci na prikaz za računar'}">${ic(dskOn()?'monitor':'phone')}</button><button class="icon-btn" data-act="theme" aria-label="${theme()==='dark'?'Uključi svetlu temu':'Uključi tamnu temu'}">${ic(theme()==='dark'?'sun':'moon')}</button></div></div>${status?`<div class="status">${esc(status)}</div>`:''}</div>`; }
+function avIn(k){ return k&&k.photo?`<img src="${esc(k.photo)}" alt="">`:esc(initials((k&&k.name)||'')); }
+function userCard(k){ const mb=k.arch?{cls:'',txt:'Bivši klijent'+(k.mTo?', članarina do '+dmy(k.mTo):'')}:memb(k); return `<button class="card ucard${k.id===selId?' sel':''}" data-user="${esc(k.id)}"><div class="av">${avIn(k)}</div><div class="uc-t"><div class="nm">${esc(k.name||'Bez imena')}</div><div class="sub ${mb.cls}">${esc(mb.txt)}</div></div></button>`; }
+function vHome(){
+  const ind=ofType('ind').length, sam=ofType('sam').length;
+  const soon=klijenti.filter(k=>!k.arch).map(k=>({k,mb:memb(k)})).filter(x=>x.mb.days!=null&&x.mb.days<=14).sort((a,b)=>a.mb.days-b.mb.days);
+  const found=q?klijenti.filter(hit).sort((a,b)=>normS(a.name).localeCompare(normS(b.name))):null;
+  let h=topBar(`Zdravo${meName?', '+esc(meName):''}!`,'',`<button class="btn ghost" data-act="newGroup" ${canWrite?'':'disabled'}>Nova grupa</button><button class="btn" data-act="newUser" ${canWrite?'':'disabled'}>Novi korisnik</button>`);
+  h+=`<label><span style="position:absolute;left:-9999px">Pretraga korisnika</span><input class="search" id="q" data-keep="1" placeholder="Pretraži korisnike" value="${esc(q)}"></label>`;
+  if(found){ h+=`<h2>Rezultati (${found.length})</h2>`+(found.length?`<div class="grid">${found.map(userCard).join('')}</div>`:`<div class="empty">Nema korisnika za ovu pretragu.</div>`); return wrapPanel(h); }
+  h+=anQueue();
+  h+=prQueue();
+  h+=`<div class="grid"><button class="card" data-list="ind">${ic('user')}<div class="big">Individualni korisnici <b>(${ind})</b></div><div class="sub">Mentorstvo</div></button><button class="card" data-list="sam">${ic('user')}<div class="big">Samostalni korisnici <b>(${sam})</b></div><div class="sub">Pristup aplikaciji bez mentorstva</div></button><button class="card" data-list="biv">${ic('user')}<div class="big">Bivši klijenti <b>(${bivsi().length})</b></div><div class="sub">Baza za reaktivaciju</div></button></div>`;
+  h+=`<h2>Grupe</h2>`+(grupe.length?`<div class="grid">${grupe.slice().sort((a,b)=>normS(a.name).localeCompare(normS(b.name))).map(g=>`<button class="card" data-list="g:${esc(g.id)}">${ic('users')}<div class="big">${esc(g.name)} <b>(${inGroup(g.id).length})</b></div></button>`).join('')}</div>`:`<div class="empty">Još nema grupa. Grupa služi za program koji dodeljuješ većem broju ljudi odjednom.</div>`);
+  const Q=[]; if(soon.length) Q.push(`<h2>Članarine: istekle ili ističu u narednih 14 dana (${soon.length})</h2><div class="list">${soon.map(x=>`<button class="row" data-user="${esc(x.k.id)}"><span class="nm" style="font-size:14px">${esc(x.k.name)}</span><span class="sub ${x.mb.cls}">${x.mb.days<0?'istekla pre '+(-x.mb.days)+' d.':x.mb.days===0?'ističe danas':'još '+x.mb.days+' d.'} · ${dmy(x.k.mTo)}</span></button>`).join('')}</div>`);
+  const due=klijenti.filter(k=>!k.arch).map(k=>({k,pc:payCalc(k)})).filter(x=>x.pc.next&&x.pc.days<=7).sort((a,b)=>a.pc.days-b.pc.days);
+  if(due.length) Q.push(`<h2>Rate: kasne ili dospevaju u narednih 7 dana (${due.length})</h2><div class="list">${due.map(x=>`<button class="row" data-user="${esc(x.k.id)}"><span class="nm" style="font-size:14px">${esc(x.k.name)}</span><span class="sub ${x.pc.days<0?'red':'amber'}">${eur(x.pc.next.amount)} · ${dueTxt(x.pc.days)} · ${dmy(x.pc.next.date)}</span></button>`).join('')}</div>`);
+  h+=dskOn()&&Q.length?`<div class="dq">${Q.map(x=>`<div class="dq-c">${x}</div>`).join('')}</div>`:Q.join('');
+  if(!klijenti.length&&loaded.klijenti) h+=`<div class="empty">Još nema korisnika. Dodaj prvog dugmetom „Novi korisnik"${canWrite?`, ili <button class="btn ghost small" data-act="demo">ubaci 6 probnih</button> da vidiš kako sve izgleda`:''}.</div>`;
+  if(klijenti.some(k=>k.demo)&&canWrite) h+=`<div class="hint">U bazi su probni korisnici. <button class="btn ghost small" data-act="demoDel">Obriši probne</button></div>`;
+  return wrapPanel(h);
+}
+function vList(){
+  const l=route.list, g=l.startsWith('g:')?grupe.find(x=>x.id===l.slice(2)):null;
+  if(l.startsWith('g:')&&!g){ route={v:'home',list:null}; return vHome(); }
+  const all=listUsers(), us=all.filter(hit);
+  const title= l==='ind'?'Individualni korisnici': l==='sam'?'Samostalni korisnici': l==='biv'?'Bivši klijenti': esc(g.name);
+  let acts=`<button class="btn" data-act="newUser" ${canWrite?'':'disabled'}>Novi korisnik</button>`;
+  if(g) acts=`<button class="btn ghost" data-act="renGroup" ${canWrite?'':'disabled'}>Preimenuj grupu</button><button class="btn danger" data-act="delGroup" ${canWrite?'':'disabled'}>Obriši grupu</button>`+acts;
+  let h=topBar(`${title} <span class="n">(${all.length})</span>`,`<button data-nav="home">Početna</button><span>›</span><span>${title}</span>`,acts);
+  h+=`<label><span style="position:absolute;left:-9999px">Pretraga korisnika</span><input class="search" id="q" data-keep="1" placeholder="Pretraži korisnike" value="${esc(q)}"></label>`;
+  if(us.length&&dskOn()&&!selId) h+=dTable([['Korisnik','2fr'],['Trener','1fr'],['Članarina','1.5fr'],['Izveštaj','1.7fr'],['Program treninga','1.7fr']],us.map(k=>{ const mb=k.arch?{cls:'',txt:'Bivši klijent'}:memb(k), st=typeof izStatus==='function'?izStatus(k):{cls:'',txt:''}, a=typeof activeOf==='function'?activeOf(k.id):null, w=a?weekOf(a):null, pend=(typeof izOf==='function'?izOf(k.id):[]).filter(r=>!r.rev).length; return {attr:`data-user="${esc(k.id)}"`,cells:[`<b>${esc(k.name||'Bez imena')}</b>`,esc(k.trainer||''),`<span class="sub ${mb.cls}">${esc(mb.txt)}</span>`,pend?`<span class="sub red">${pend===1?'Čeka pregled':pend+' čekaju pregled'}</span>`:`<span class="sub ${st.cls}">${esc(st.txt)}</span>`,a?`${esc(a.name||'Program')}${w?` <span class="sub">· ${w}. ned.</span>`:''}`:'<span class="sub amber">nema program</span>']}; }));
+  else h+= us.length?`<div class="grid">${us.map(userCard).join('')}</div>`:`<div class="empty">${all.length?'Nema korisnika za ovu pretragu.':(g?'U ovoj grupi još nema korisnika. Otvori korisnika, pa mu u izmenama dodaj ovu grupu.':'Ovde još nema korisnika.')}</div>`;
+  return wrapPanel(h);
+}
+function dTable(cols,rows){ return `<div class="dt" style="--dtc:${cols.map(c=>c[1]).join(' ')}"><div class="dt-h">${cols.map(c=>`<span>${c[0]}</span>`).join('')}</div>${rows.map(r=>`<button class="dt-r${r.cls?' '+r.cls:''}" ${r.attr}>${r.cells.map(c=>`<span>${c}</span>`).join('')}</button>`).join('')}</div>`; }
+function dskSide(k){ const pool=(route.v==='list'?listUsers():klijenti.filter(x=>!x.arch||x.id===k.id)).filter(hit).sort((a,b)=>normS(a.name).localeCompare(normS(b.name)));
+  return `<label><span style="position:absolute;left:-9999px">Pretraga korisnika</span><input class="search" id="q" data-keep="1" placeholder="Pretraži korisnike" value="${esc(q)}"></label><div class="ds-list">${pool.map(x=>{ const pend=(typeof izOf==='function'?izOf(x.id):[]).filter(r=>!r.rev).length; return `<button class="ds-u${x.id===k.id?' on':''}" data-user="${esc(x.id)}"><span class="av">${avIn(x)}</span><span class="ds-n">${esc(x.name||'Bez imena')}<small>${(x.type||'ind')==='sam'?'Samostalni':'Individualni'}${x.trainer?' · '+esc(x.trainer):''}</small></span>${pend?`<span class="badge">${pend}</span>`:''}</button>`; }).join('')||'<div class="sub">Nema korisnika za ovu pretragu.</div>'}</div>`; }
+function wrapPanel(h){ const k=selId&&klijenti.find(x=>x.id===selId); if(k&&dskOn()) return `<div class="cols"><div class="left ds-left">${dskSide(k)}</div>${panel(k)}</div>`; return `<div class="cols"><div class="left">${h}</div>${k?panel(k):''}</div>`; }
+function panelOld(k){ const mb=memb(k), pc=payCalc(k); const gs=(k.groups||[]).map(id=>grupe.find(g=>g.id===id)).filter(Boolean);
+  const rep= k.type==='sam'?'Samostalni korisnici ne šalju izveštaj': (k.repDay!=null&&k.repDay!==''?`${DAYS[+k.repDay]}, na ${+k.repEvery===14?'dve nedelje':'nedelju dana'}`:'Nije podešeno');
+  return `<aside class="panel" aria-label="Profil korisnika"><div class="pback" style="display:flex;justify-content:space-between;gap:8px"><button class="btn ghost small" data-act="closePanel">← Nazad</button>${k.arch?'':`<button class="btn ghost small" data-ka="open" data-id="${esc(k.id)}">Prikaz klijenta</button>`}</div><div class="hd"><div style="display:flex;gap:12px;align-items:center;min-width:0"><div class="av">${avIn(k)}</div><div style="min-width:0"><div class="nm">${esc(k.name||'Bez imena')}</div><div class="sub ${mb.cls}">${esc(mb.txt)}</div></div></div><div style="display:flex;gap:6px"><button class="icon-btn" data-act="editUser" aria-label="Izmeni korisnika" ${canWrite?'':'disabled'}>${ic('edit')}</button></div></div>
+  <div><span class="chip">${k.type==='sam'?'Samostalni':'Individualni'}</span>${k.arch?' <span class="chip">Bivši klijent'+(k.archAt?', od '+dmy(k.archAt):'')+'</span>':''}${k.demo?' <span class="chip">Probni</span>':''}</div>
+  <div class="strip"><i></i><div><div style="font-weight:600">Nedeljni izveštaj</div><div class="sub">${esc(rep)}</div></div></div>
+  ${izPanel(k)}
+  ${trenPanel(k)}
+  <h2>Ishrana</h2>${(()=>{ const pl=window.ishPlansOf?ishPlansOf(k.name):[]; return pl.length?`<div class="kv"><span>Sačuvani planovi</span><span>${pl.length}${pl[0].created?', poslednji '+dmy(toStr(new Date(pl[0].created))):''}</span></div>`:`<div class="sub">Nema sačuvan plan ishrane.</div>`; })()}<div class="acts"><button class="btn small" data-act="ishFor" ${canWrite&&!k.arch?'':'disabled'}>Novi plan ishrane</button></div>
+  ${upitPanel(k)}
+  <h2>Članarina</h2>
+  <div class="kv"><span>Period</span><span>${k.mFrom||k.mTo?esc((dmy(k.mFrom)||'?')+' do '+(dmy(k.mTo)||'?')):'Nije upisano'}</span></div>
+  ${mb.days!=null?`<div class="kv"><span>Stanje</span><span class="sub ${mb.cls||'green'}" style="font-size:13px">${mb.days<0?'istekla pre '+(-mb.days)+' d.':mb.days===0?'ističe danas':'još '+mb.days+' d.'}</span></div>`:''}
+  <h2>Plaćanje</h2>
+  ${pc.has?`${k.offer?`<div class="kv"><span>Paket</span><span>${esc(k.offer)}</span></div>`:''}<div class="kv"><span>Cena</span><span>${eur(pc.price)}</span></div><div class="kv"><span>Uplaćeno</span><span class="sub green" style="font-size:13px">${eur(pc.paid)}</span></div><div class="kv"><span>Preostalo</span><span>${eur(pc.rest)}</span></div>${pc.next?`<div class="kv"><span>Sledeća rata</span><span class="sub ${pc.days<0?'red':pc.days<=7?'amber':''}" style="font-size:13px">${eur(pc.next.amount)} · ${dmy(pc.next.date)} (${dueTxt(pc.days)})</span></div>`:(pc.rest>0?`<div class="kv"><span>Sledeća rata</span><span>Nije zakazana</span></div>`:'')}`:`<div class="sub">Nema upisanih uplata ni rata.</div>`}
+  <h2>Podaci</h2>
+  <div class="kv"><span>Trener</span><span>${esc(k.trainer||'Nije dodeljen')}</span></div>
+  <div class="kv"><span>Pol</span><span>${k.sex==='m'?'Muški':k.sex==='z'?'Ženski':'Nije upisano'}</span></div>
+  <div class="kv"><span>Email</span><span>${esc(k.email||'Nije upisano')}</span></div>
+  <div class="kv"><span>Telefon</span><span>${esc(k.tel||'Nije upisano')}</span></div>
+  <div class="kv"><span>Instagram</span><span>${esc(k.ig||'Nije upisano')}</span></div>
+  <div class="kv"><span>Grupe</span><span>${gs.length?gs.map(g=>esc(g.name)).join(', '):'Nijedna'}</span></div>
+  ${k.note?`<h2>Napomena</h2><div style="white-space:pre-wrap;font-size:13px;color:var(--tx2)">${esc(k.note)}</div>`:''}
+  <div class="acts" style="border-top:1px solid var(--line);padding-top:12px"><button class="btn ghost small" data-act="${k.arch?'unarch':'arch'}" ${canWrite?'':'disabled'}>${k.arch?'Vrati u aktivne':'Prebaci u bivše klijente'}</button></div></aside>`; }
+function vSoon(v){ const s=SOON[v]||['','','']; const n=(NAV.find(x=>x[0]===v)||[])[1]||''; return topBar(esc(n),'')+`<div class="card" style="max-width:720px"><span class="chip" style="align-self:flex-start">${esc(s[0])}</span><div style="font-size:15px">${esc(s[1])}</div>${s[2]?`<div class="sub" style="font-size:13px">${esc(s[2])}</div>`:''}</div>`; }
+function vSet(){ return topBar('Podešavanja','')+(typeof prnCard==='function'?prnCard()+prnFixCard():'')+`<div class="card" style="max-width:720px"><h2>Moja slika</h2><div class="ka-ph"><span class="av">${trPhoto()?`<img src="${esc(trPhoto())}" alt="">`:esc((meName||'M').slice(0,1))}</span><label class="btn ghost small" for="trPhotoIn" ${canWrite?'':'aria-disabled="true"'}>${trPhoto()?'Promeni sliku':'Dodaj sliku'}</label><input type="file" id="trPhotoIn" accept="image/*" ${canWrite?'':'disabled'}>${trPhoto()?`<button class="btn ghost small" data-act="trPhotoRm" ${canWrite?'':'disabled'}>Ukloni</button>`:''}</div><div class="sub">Klijenti vide tvoju sliku pored poruka koje im šalješ: uz pregledan izveštaj, uz poruke na vežbama i u Milan SOS-u.</div></div>`+`<div class="card" style="max-width:720px"><h2>Tema</h2><div class="acts"><button class="btn ${theme()==='dark'?'':'ghost'} small" data-act="tDark">Tamna</button><button class="btn ${theme()==='light'?'':'ghost'} small" data-act="tLight">Svetla</button></div><div class="sub">Tema se pamti na ovom uređaju, svako bira svoju.</div></div>
+  <div class="card" style="max-width:720px"><h2>Prikaz</h2><div class="sub">Računar: širi raspored, cela nedelja programa i ceo profil klijenta na jednom ekranu. Telefon: uži raspored u jednoj koloni. Automatski bira po širini ekrana.</div><div class="acts">${[['auto','Automatski'],['dsk','Računar'],['tel','Telefon']].map(x=>`<button class="btn ${viewPref()===x[0]?'':'ghost'}" data-act="viewSet" data-id="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+  <div class="card" style="max-width:720px"><h2>Treneri</h2><div class="f"><label for="sTr">Imena, odvojena zarezom</label><input id="sTr" value="${esc(cfg.trainers.join(', '))}" ${canWrite?'':'disabled'}></div><div class="foot"><button class="btn small" data-act="saveTr" ${canWrite?'':'disabled'}>Sačuvaj</button></div></div>
+  <div class="card" style="max-width:720px"><h2>Upitnik za klijente</h2><div class="sub">Prototip upitnika koji će klijent popunjavati pri prvoj prijavi.</div><div class="acts"><button class="btn ghost small" data-uq="open">Otvori prazan upitnik</button></div></div>
+  <div class="card" style="max-width:720px"><h2>RIR, okvir za klijente</h2><div class="sub">Upisuje se sam uz svaku vežbu. Ručno upisan RIR na vežbi ima prednost.</div><div class="two"><div class="f"><label for="sR1">Prva nedelja, sve vežbe</label><input id="sR1" value="${esc(rirCfg().w1)}" ${canWrite?'':'disabled'}></div><div class="f"><label for="sR2">Kasnije, složene sa slobodnim tegovima</label><input id="sR2" value="${esc(rirCfg().comp)}" ${canWrite?'':'disabled'}></div></div><div class="two"><div class="f"><label for="sR3">Kasnije, izolacione i ostale</label><input id="sR3" value="${esc(rirCfg().iso)}" ${canWrite?'':'disabled'}></div><div class="f"><label for="sRu">Link ka tekstu o RIR-u na blogu</label><input id="sRu" value="${esc(rirCfg().url)}" placeholder="https://..." ${canWrite?'':'disabled'}></div></div><div class="foot"><button class="btn small" data-act="saveRir" ${canWrite?'':'disabled'}>Sačuvaj</button></div></div>`; }
+
+// ================= modals =================
+let mCtx=null;
+function openModal(html,ctx){ mCtx=ctx||null; $('sheet').innerHTML=html; $('modal').classList.add('on'); const f=$('sheet').querySelector('input,select,textarea'); if(f) setTimeout(()=>f.focus(),30); }
+function closeModal(){ $('modal').classList.remove('on'); mCtx=null; }
+function userForm(k){ k=k||{}; const curG=route.v==='list'&&route.list.startsWith('g:')?route.list.slice(2):null; const defType=route.v==='list'&&route.list==='sam'?'sam':'ind';
+  const gs=k.id?(k.groups||[]):(curG?[curG]:[]); const tr=cfg.trainers.includes(k.trainer)||!k.trainer?cfg.trainers:[...cfg.trainers,k.trainer];
+  openModal(`<h3>${k.id?'Izmeni korisnika':'Novi korisnik'}</h3>
+  <div class="f"><label for="uName">Ime i prezime</label><input id="uName" value="${esc(k.name||'')}"></div>
+  <div class="two"><div class="f"><label for="uType">Tip korisnika</label><select id="uType"><option value="ind">Individualni (mentorstvo)</option><option value="sam">Samostalni</option></select></div>
+  <div class="f"><label for="uSex">Pol</label><select id="uSex"><option value="">Nije upisano</option><option value="z">Ženski</option><option value="m">Muški</option></select></div></div>
+  <div class="two"><div class="f"><label for="uFrom">Članarina od</label><input type="date" id="uFrom" value="${esc(k.mFrom||'')}"></div><div class="f"><label for="uTo">Članarina do</label><input type="date" id="uTo" value="${esc(k.mTo||'')}"></div></div>
+  <div class="two"><div class="f"><label for="uTr">Trener</label><select id="uTr"><option value="">Nije dodeljen (nije obavezno)</option>${tr.map(t=>`<option>${esc(t)}</option>`).join('')}</select></div>
+  <div class="f"><label for="uTel">Telefon</label><input id="uTel" type="tel" value="${esc(k.tel||'')}" placeholder="+381..."></div></div>
+  <div class="two"><div class="f"><label for="uEmail">Email</label><input id="uEmail" type="email" value="${esc(k.email||'')}"></div>
+  <div class="f"><label for="uIg">Instagram</label><input id="uIg" value="${esc(k.ig||'')}" placeholder="@korisnik"></div></div>
+  <div class="two"><div class="f"><label for="uRepDay">Dan izveštaja</label><select id="uRepDay"><option value="">Nije podešeno</option>${[1,2,3,4,5,6,0].map(d=>`<option value="${d}">${DAYN[d]}</option>`).join('')}</select></div>
+  <div class="f"><label for="uRepEvery">Ritam izveštaja</label><select id="uRepEvery"><option value="7">Svake nedelje</option><option value="14">Na dve nedelje</option></select></div></div>
+  ${grupe.length?`<div class="f"><label>Grupe</label><div class="checks">${grupe.map(g=>`<label><input type="checkbox" data-g="${esc(g.id)}" ${gs.includes(g.id)?'checked':''}>${esc(g.name)}</label>`).join('')}</div></div>`:''}
+  <h2>Plaćanje i rate</h2>
+  <div class="two"><div class="f"><label for="uOffer">Paket</label><input id="uOffer" value="${esc(k.offer||'')}" placeholder="npr. Mentorstvo 6 meseci"></div><div class="f"><label for="uPrice">Ukupna cena (€)</label><input id="uPrice" type="number" inputmode="decimal" min="0" value="${k.price??''}"></div></div>
+  <div class="f"><label>Uplate i rate</label><div id="pays" style="display:flex;flex-direction:column;gap:8px">${(k.pays||[]).map(payRow).join('')}</div><div class="acts"><button type="button" class="btn ghost small" data-m="addPaid">Dodaj uplatu (leglo)</button><button type="button" class="btn ghost small" data-m="addDue">Dodaj ratu (čeka)</button></div></div>
+  <div class="f"><label for="uNote">Napomena</label><textarea id="uNote">${esc(k.note||'')}</textarea></div>
+  <div class="foot">${k.id?`<button class="btn danger" data-m="delUser">Obriši</button>`:''}<button class="btn ghost" data-m="cancel">Odustani</button><button class="btn" data-m="saveUser">Sačuvaj</button></div>`,{id:k.id||null,prev:k});
+  $('uType').value=k.type||defType; $('uSex').value=k.sex||''; $('uTr').value=k.trainer||''; $('uRepDay').value=k.repDay!=null?String(k.repDay):''; $('uRepEvery').value=String(k.repEvery||7); }
+function payRow(p){ p=p||{}; return `<div class="pay"><input type="number" inputmode="decimal" min="0" placeholder="iznos €" aria-label="Iznos" value="${p.amount??''}"><input type="date" aria-label="Datum" value="${esc(p.date||'')}"><label><input type="checkbox" ${p.paid?'checked':''}>leglo</label><button type="button" class="icon-btn" data-m="rmPay" aria-label="Ukloni">${ic('x')}</button></div>`; }
+function readPays(){ return [...$('pays').querySelectorAll('.pay')].map(r=>{ const i=r.querySelectorAll('input'); return {amount:+i[0].value||0,date:i[1].value||'',paid:i[2].checked}; }).filter(p=>p.amount>0); }
+function groupForm(g){ openModal(`<h3>${g?'Preimenuj grupu':'Nova grupa'}</h3><div class="f"><label for="gName">Naziv grupe</label><input id="gName" value="${esc(g?g.name:'')}"></div><div class="foot"><button class="btn ghost" data-m="cancel">Odustani</button><button class="btn" data-m="saveGroup">Sačuvaj</button></div>`,{id:g?g.id:null,prev:g||{}}); }
+function confirmBox(title,text,okLabel,fn){ openModal(`<h3>${esc(title)}</h3><div style="color:var(--tx2)">${esc(text)}</div><div class="foot"><button class="btn ghost" data-m="cancel">Odustani</button><button class="btn danger" data-m="ok">${esc(okLabel)}</button></div>`,{fn}); }
+async function guard(fn){ try{ await fn(); }catch(e){ console.error(e); toast('Greška: '+(e.message||e.code||'nije sačuvano')); } }
+const DEMO=[['Marko Petrović','ind','m',40,'Boki',5],['Jelena Simić','ind','z',4,'Milko',5],['Nikola Tomić','ind','m',120,'Boki',1],['Ana Marković','ind','z',75,'Milko',3],['Ivan Ristić','sam','m',200,'',null],['Milica Kostić','ind','z',-3,'Milan',5]];
+
+// ================= events =================
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-nav],[data-list],[data-user],[data-act],[data-m],[data-t],[data-uq],[data-iz],[data-b],[data-np],[data-ka],[data-pf],[data-sos],[data-an],[data-crop]'); if(!t){ if(e.target===$('modal')) closeModal(); return; }
+  if(t.dataset.crop) return cropClick(t);
+  if(t.dataset.an) return anClick(t);
+  if(t.dataset.pf) return pfClick(t);
+  if(t.dataset.sos) return sosClick(t);
+  if(t.dataset.ka) return kaClick(t);
+  if(t.dataset.np) return napClick(t);
+  if(t.dataset.b) return blClick(t);
+  if(t.dataset.iz) return izClick(t);
+  if(t.dataset.uq) return upitClick(t);
+  if(t.dataset.nav==='izvestaji') return izGo({cid:null});
+  if(t.dataset.nav==='blog'){ bl.open=null; return go('blog'); }
+  if(t.dataset.t) return trenClick(t);
+  if(t.dataset.nav==='treninzi') return tGo('home');
+  if(t.dataset.nav){ const v=t.dataset.nav; if(v==='treninzi') tv={...tv,view:'home',edit:false,draft:null}; if(v==='izvestaji') iz={...iz,cid:null,edit:null}; if(v==='blog') bl.open=null; return go(v); }
+  if(t.dataset.list) return go('list',t.dataset.list);
+  if(t.dataset.user){ selId=t.dataset.user; return render(); }
+  const a=t.dataset.act, m=t.dataset.m;
+  if(a==='theme') return setTheme(theme()==='dark'?'light':'dark');
+  if(a==='viewMode') return setView(dskOn()?'tel':'dsk');
+  if(a==='viewSet') return setView(t.dataset.id);
+  if(a==='tDark') return setTheme('dark'); if(a==='tLight') return setTheme('light');
+  if(a==='back') return goBack();
+  if(a==='closePanel'){ navBack=true; selId=null; return render(); }
+  if(a==='arch'||a==='unarch'){ const k=klijenti.find(x=>x.id===selId); if(!k) return; const run=()=>guard(async()=>{ const {id,...d}=k; if(a==='arch'){ d.arch=true; d.archAt=todayStr(); for(const o of dodele.filter(x=>x.clientId===id&&x.active!==false)){ const {id:oid,...od}=o; await saveDoc('dodele',oid,{...od,active:false,endedAt:todayStr(),updatedAt:Date.now()},dodele); } } else { d.arch=false; d.archAt=''; } d.updatedAt=Date.now(); await saveDoc('klijenti',id,d,klijenti); render(); toast(a==='arch'?'Prebačen u bivše klijente':'Vraćen u aktivne'); });
+    return a==='arch'?confirmBox('Prebaci u bivše klijente',`„${k.name}" prelazi u bivše klijente. Svi podaci, uplate i istorija ostaju sačuvani, a aktivan program se završava.`,'Prebaci u bivše',run):run(); }
+  if(a==='ishFor'){ const k=klijenti.find(x=>x.id===selId); if(!k||!window.ishOpenFor) return; route={v:'ishrana',list:null}; selId=null; render(); ishOpenFor(k); window.scrollTo(0,0); return; }
+  if(a==='newUser') return userForm(null);
+  if(a==='editUser'){ const k=klijenti.find(x=>x.id===selId); if(k) userForm(k); return; }
+  if(a==='newGroup') return groupForm(null);
+  if(a==='renGroup'){ const g=grupe.find(x=>x.id===route.list.slice(2)); if(g) groupForm(g); return; }
+  if(a==='delGroup'){ const g=grupe.find(x=>x.id===route.list.slice(2)); if(!g) return; const n=inGroup(g.id).length;
+    return confirmBox('Obriši grupu',`Grupa „${g.name}" se briše. ${n?n+' korisnika ostaje u bazi, samo više nisu u ovoj grupi.':'U grupi nema korisnika.'}`,'Obriši grupu',()=>guard(async()=>{ for(const k of inGroup(g.id)){ const {id,...d}=k; await saveDoc('klijenti',id,{...d,groups:(d.groups||[]).filter(x=>x!==g.id),updatedAt:Date.now()},klijenti); } await delDoc('grupe',g.id,grupe); go('home'); toast('Grupa obrisana'); })); }
+  if(a==='saveTr') return guard(async()=>{ const tr=$('sTr').value.split(',').map(x=>x.trim()).filter(Boolean); if(!tr.length){ toast('Upiši bar jedno ime'); return; } cfg={...cfg,trainers:tr}; if(db) await db.doc('settings/app').set(cfg); render(); toast('Sačuvano'); });
+  if(a==='prnGo') return prnGo(+t.dataset.id||0);
+  if(a==='prnFix') return prnFix();
+  if(a==='trPhotoRm') return guard(async()=>{ const t={...(cfg.trener||{})}; delete t.photo; cfg={...cfg,trener:t}; if(db) await db.doc('settings/app').set(cfg); render(); toast('Slika je uklonjena'); });
+  if(a==='saveRir') return guard(async()=>{ const u=$('sRu').value.trim(); if(u&&!/^https:\/\//.test(u)){ toast('Link mora da počinje sa https://'); return; } cfg={...cfg,rir:{w1:$('sR1').value.trim()||'3 do 1',comp:$('sR2').value.trim()||'3 do 1',iso:$('sR3').value.trim()||'2 do 0',url:u}}; if(db) await db.doc('settings/app').set(cfg); render(); toast('Sačuvano'); });
+  if(a==='demo') return guard(async()=>{ const td=new Date(); for(const [name,type,sex,dd,trainer,rd] of DEMO){ const to=new Date(td); to.setDate(to.getDate()+dd); const fr=new Date(to); fr.setMonth(fr.getMonth()-6); const due=new Date(td); due.setDate(due.getDate()+(dd<10?-2:5)); await saveDoc('klijenti',null,{name,type,sex,mFrom:toStr(fr),mTo:toStr(to),trainer,offer:type==='sam'?'':'Mentorstvo 6 meseci',price:type==='sam'?0:397,pays:type==='sam'?[]:[{amount:200,date:toStr(fr),paid:true},{amount:197,date:toStr(due),paid:false}],repDay:rd,repEvery:7,groups:[],demo:true,createdAt:Date.now(),updatedAt:Date.now()},klijenti); } toast('Probni korisnici su dodati'); });
+  if(a==='demoDel') return confirmBox('Obriši probne korisnike','Brišu se samo korisnici označeni kao probni. Pravi korisnici ostaju.','Obriši probne',()=>guard(async()=>{ for(const k of klijenti.filter(x=>x.demo)) await delDoc('klijenti',k.id,klijenti); selId=null; render(); toast('Probni korisnici obrisani'); }));
+  if(m==='addPaid'||m==='addDue'){ $('pays').insertAdjacentHTML('beforeend',payRow({date:m==='addPaid'?todayStr():'',paid:m==='addPaid'})); const r=$('pays').lastElementChild; if(r) r.querySelector('input').focus(); return; }
+  if(m==='rmPay'){ t.closest('.pay').remove(); return; }
+  if(m==='cancel') return closeModal();
+  if(m==='ok'){ const fn=mCtx&&mCtx.fn; closeModal(); if(fn) fn(); return; }
+  if(m==='saveUser') return guard(async()=>{ const name=$('uName').value.trim(); if(!name){ toast('Upiši ime'); return; } const from=$('uFrom').value, to=$('uTo').value; if(from&&to&&to<from){ toast('Kraj članarine je pre početka'); return; }
+    const p=mCtx.prev||{}; const keepArch=p.arch?{arch:true,archAt:p.archAt||''}:{}; const groups=grupe.length?[...$('sheet').querySelectorAll('[data-g]')].filter(x=>x.checked).map(x=>x.dataset.g):(p.groups||[]);
+    const rd=$('uRepDay').value; const {id:_pid,...pr}=p; const data={...pr,name,type:$('uType').value,sex:$('uSex').value,mFrom:from,mTo:to,trainer:$('uTr').value,tel:$('uTel').value.trim(),ig:$('uIg').value.trim(),email:$('uEmail').value.trim(),offer:$('uOffer').value.trim(),price:+$('uPrice').value||0,pays:readPays(),repDay:rd===''?null:+rd,repEvery:+$('uRepEvery').value||7,groups,note:$('uNote').value.trim(),createdAt:p.createdAt||Date.now(),updatedAt:Date.now(),...keepArch}; if(p.demo) data.demo=true;
+    const id=await saveDoc('klijenti',mCtx.id,data,klijenti); closeModal(); if(id) selId=id; render(); toast('Sačuvano'); });
+  if(m==='delUser'){ const id=mCtx.id, nm=(mCtx.prev||{}).name||''; return confirmBox('Obriši korisnika',`„${nm}" se trajno briše iz ovog panela. Ovo ne može da se vrati.`,'Obriši korisnika',()=>guard(async()=>{ await delDoc('klijenti',id,klijenti); selId=null; render(); toast('Obrisano'); })); }
+  if(m==='saveGroup') return guard(async()=>{ const name=$('gName').value.trim(); if(!name){ toast('Upiši naziv'); return; } const p=mCtx.prev||{}; await saveDoc('grupe',mCtx.id,{name,createdAt:p.createdAt||Date.now(),updatedAt:Date.now()},grupe); closeModal(); render(); toast('Sačuvano'); });
+});
+document.addEventListener('input',e=>{ if(e.target.id==='q'){ q=e.target.value; render(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('modal').classList.contains('on')) closeModal(); });
+window.__adm={iz:()=>izvestaji,seed:d=>{ if(d.klijenti) klijenti=d.klijenti; if(d.grupe) grupe=d.grupe; if(d.sabloni) sabloni=d.sabloni; render(); },state:()=>({klijenti,grupe,route,selId,sabloni,dodele,vezbex,tv})};
+init();
+</script>
+<script src="ishrana.js"></script>
+</body>
+</html>
