@@ -85,6 +85,20 @@ Vlasnik će ovim putem sam preneti sve klijente, programe, planove ishrane i izv
 - `db.doc().set()` i jednokratno čitanje kolekcije moraju da rade za prijavljenog admina
 - uvoz i izvoz sme samo admin
 
+## Rezervna kopija baze (obavezno)
+
+U bazi će biti svi klijenti, programi, planovi ishrane i izveštaji, pa ne sme da postoji samo jedan primerak. Vlasnik traži:
+
+- automatska kopija cele baze svaki dan, bez ručnog pokretanja
+- kopija se čuva van servera na kom je aplikacija (drugi server ili skladište), da preživi kvar tog servera
+- čuva se najmanje poslednjih 30 dnevnih kopija
+- jednom probati vraćanje iz kopije, da se zna da radi i koliko traje
+- vlasniku javiti gde su kopije i kako se vraća stanje
+
+Ako ovo traži jači server ili dodatno skladište, to nije problem: javiti vlasniku koliko košta mesečno, platiće.
+
+Uz to, admin u Podešavanjima ima „Izvezi sve podatke", što je ručna kopija u jednom fajlu. To je dopuna, ne zamena za automatsku kopiju.
+
 ## Pokretanje lokalno
 
 ```
