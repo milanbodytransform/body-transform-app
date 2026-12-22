@@ -24,9 +24,14 @@ Obe strane su trenutno u istoj stranici (`index.html`), bez razdvajanja po prija
 | `izvestaji.js`, `izpregled.js`, `analiza.js`, `napredak.js` | izveštaji, analiza, napredak |
 | `klijentapp.js`, `dnevnik.js`, `cilj.js`, `upitnik.js`, `profil.js` | klijentska strana |
 | `blog.js`, `sos.js` | blog i česta pitanja |
+| `i18n.js`, `i18n_en.json`, `i18n_en2.json` | engleski prevod klijentske strane |
 | `prenos.js` | jednokratni prenos klijenata iz stare aplikacije, može da se ukloni |
 | `foods.json`, `recipes.json`, `templates.json`, `vezbe.json` | statički podaci: namirnice, recepti, šabloni jelovnika, vežbe |
 | `sabloni_uvoz.json`, `sos_uvoz.json` | početni šabloni treninga i česta pitanja |
+
+## Stanje koda
+
+Ovo je verzija od 22.12.2026. Zamenjuje prvu verziju od 5.12. Kasnije izmene stižu istim putem, kao novi commit.
 
 ## Šta nedostaje za rad van Claude okruženja
 
@@ -35,20 +40,40 @@ Aplikacija sada radi kao Claude artifact i oslanja se na `window.claude`. Ovo tr
 1. **Baza.** `claude.use('db')` vraća objekat sa interfejsom nalik Firestore-u:
    `db.collection(c).add()`, `db.collection(c).onSnapshot()`, `db.doc(path).set()`, `.delete()`, `.onSnapshot()`.
    Sav upis ide kroz `saveDoc` i `delDoc`, a čitanje kroz `sub_` (u `index.html`), pa se prevezuje na jednom mestu.
-   Kolekcija ima oko 20: `klijenti`, `grupe`, `mealplans`, `recipes`, `foodsx`, `ishtpl`, `ishsmer`, `sabloni`, `dodele`, `trlog`, `izvestaji`, `mere`, `ishlog`, `obroci`, `vezbex`, `smernice`, `blog`, `sos`, `sosmiss`, `settings`.
-2. **Prijava i uloge.** `claude.use('user')` daje `me()` i `can('data.write')`. Treba prava prijava sa dve uloge: admin vidi sve, klijent samo svoje podatke. Pravila pristupa moraju da stoje na strani baze, ne samo u pregledaču.
-3. **Claude API.** `claude.use('sample')` se poziva iz `ishrana.js` (oko 20 mesta) i iz analize izveštaja. Treba mali server koji prosleđuje pozive i čuva API ključ, da ključ ne bude u pregledaču.
+   `set()` uvek upisuje ceo dokument, nema delimičnih izmena.
+   Kolekcije: `klijenti`, `grupe`, `mealplans`, `recipes`, `foodsx`, `ishtpl`, `ishsmer`, `sabloni`, `dodele`, `trlog`, `izvestaji`, `mere`, `ishlog`, `dnevnik`, `obroci`, `vezbex`, `smernice`, `blog`, `sos`, `sosmiss`, `settings`.
+2. **Prijava i uloge.** Vidi odeljak „Prijava" ispod.
+3. **Claude API.** `claude.use('sample')` se poziva iz `ishrana.js` (oko 20 mesta) i iz analize izveštaja. Treba mali server koji prosleđuje pozive i čuva Anthropic API ključ, da ključ ne bude u pregledaču. Ključ obezbeđuje vlasnik (Milan). Bez ključa aplikacija radi: jelovnike sastavlja sama po pravilima u kodu, a ne radi samo deo gde Claude čita smernice trenera i dorađuje dane.
 4. **Preuzimanje fajlova.** `claude.use('downloads')` se koristi za izvoz, zamenjuje se običnim preuzimanjem.
 5. **Hosting i domen.**
 
+## Prijava (odluka vlasnika, 22.12.)
+
+Sada prijava ne postoji, admin i klijent su na istoj stranici. Traži se:
+
+- **Klijenti: mejl i jednokratni kod, bez lozinke.** Klijent ukuca mejl, stigne mu kod od šest cifara, ukuca ga i prijavljen je. Uređaj ga pamti dugo (meseci). Nema lozinke ni „zaboravljena lozinka".
+- **Admin (trener): mejl i lozinka.**
+- **Novi klijent:** admin upiše ime i mejl u profil klijenta, aplikacija šalje mejl dobrodošlice sa linkom za prvi ulaz. Pri prvom ulazu klijent dopunjava telefon i Instagram, pa popunjava upitnik (to već postoji u kodu).
+- **Postojeći klijenti nemaju mejl u bazi, samo ime i prezime.** Za svakog treba lični pozivni link (jednokratni token vezan za `klijenti/{id}`). Trener ga šalje klijentu na Telegram. Klijent otvori link, upiše svoj mejl jednom, i taj mejl se veže za postojeći dokument klijenta sa svim programima i planovima.
+- **Uloge:** admin vidi sve. Klijent čita i piše samo svoje: svoj `klijenti/{id}`, svoje `trlog`, `izvestaji`, `ishlog`, `dnevnik`, `mere`, `obroci`, i čita svoje `dodele` i `mealplans`. Pravila pristupa moraju da stoje na strani baze, ne samo u pregledaču.
+- Treba servis za prijavu (bilo koji gotov, na primer Supabase Auth ili Firebase Auth sa email kodom) i servis za slanje mejlova.
+
+U kodu: `user.me()` i `user.can('data.write')` u `init` (u `index.html`) su jedino mesto gde se sada čita ko je prijavljen. Klijentska strana se otvara sa `kaOpen(id)`, admin strana je sve ostalo.
+
+## Dve stvari u podacima koje treba znati
+
+- **Plan ishrane ima stanje.** U `mealplans` polje `st:'n'` znači nacrt, klijent ga ne vidi. Bez tog polja plan je poslat. Polje `dr` čuva neposlate izmene već poslatog plana, klijent i dalje čita gornji nivo dokumenta. Klijentska strana čita planove samo kroz `ishPlansOf()`, koja nacrte preskače. Na strani baze klijentu ne treba dati dokumente sa `st:'n'` niti polje `dr`.
+- **Plan se sa klijentom vezuje po imenu** (`clientName`), uz `clientId` kad postoji. Pri prenosu u pravu bazu poželjno je da veza bude samo `clientId`.
+
 ## Podaci koji nisu u repou
 
-Namerno su izostavljeni, jer sadrže lične podatke klijenata:
+Namerno su izostavljeni, jer sadrže lične i zdravstvene podatke klijenata (upitnici, mase, izveštaji, uplate):
 
+- sadržaj baze (sve kolekcije gore)
 - `klijenti_uvoz.json`, klijenti i programi preneti iz stare aplikacije
 - `qresp.json`, odgovori iz upitnika
 
-Aplikacija radi i bez njih. Pravi podaci se prenose tek kada baza i prijava budu postavljeni.
+Izvoz baze se predaje posebno, direktno, kao jedan JSON fajl po kolekciji. Aplikacija radi i bez podataka.
 
 ## Pokretanje lokalno
 
