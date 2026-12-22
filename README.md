@@ -52,9 +52,9 @@ Aplikacija sada radi kao Claude artifact i oslanja se na `window.claude`. Ovo tr
 Sada prijava ne postoji, admin i klijent su na istoj stranici. Traži se:
 
 - **Klijenti: mejl i jednokratni kod, bez lozinke.** Klijent ukuca mejl, stigne mu kod od šest cifara, ukuca ga i prijavljen je. Uređaj ga pamti dugo (meseci). Nema lozinke ni „zaboravljena lozinka".
-- **Admin (trener): mejl i lozinka.**
+- **Admin: mejl i lozinka.** Spisak admina je u `settings/app`, polje `admins` (niz `{mail, at}`), uređuje se u Podešavanjima, kartica „Admini" (`podaci.js`). Prvi na spisku je glavni admin (vlasnik) i ne uklanja se. Kad se doda novi mejl, server mu šalje link da sam postavi lozinku. „Zaboravljena lozinka" radi isto, linkom na mejl. Admin je samo onaj čiji je mejl na tom spisku, proverava se na serveru.
 - **Novi klijent:** admin upiše ime i mejl u profil klijenta, aplikacija šalje mejl dobrodošlice sa linkom za prvi ulaz. Pri prvom ulazu klijent dopunjava telefon i Instagram, pa popunjava upitnik (to već postoji u kodu).
-- **Postojeći klijenti nemaju mejl u bazi, samo ime i prezime.** Za svakog treba lični pozivni link (jednokratni token vezan za `klijenti/{id}`). Trener ga šalje klijentu na Telegram. Klijent otvori link, upiše svoj mejl jednom, i taj mejl se veže za postojeći dokument klijenta sa svim programima i planovima.
+- **Postojeći klijenti nemaju mejl u bazi, samo ime i prezime.** U profilu klijenta postoji dugme „Kopiraj link za ulaz" (`pfUlaz` u `profil.js`). Ono upisuje u `klijenti/{id}` polja `inv` (nasumičan token) i `invAt`, i kopira link oblika `<adresa aplikacije>?poziv=<token>`. Trener link šalje klijentu na Telegram. Server treba da: po tokenu nađe klijenta, zatraži mejl, pošalje kod, i posle uspešnog ulaza upiše `authAt` (vreme) i `authMail`, pa obriše `inv`. Token važi dok se ne iskoristi. Adresa aplikacije se upisuje u `APP_URL` u `profil.js`.
 - **Uloge:** admin vidi sve. Klijent čita i piše samo svoje: svoj `klijenti/{id}`, svoje `trlog`, `izvestaji`, `ishlog`, `dnevnik`, `mere`, `obroci`, i čita svoje `dodele` i `mealplans`. Pravila pristupa moraju da stoje na strani baze, ne samo u pregledaču.
 - Treba servis za prijavu (bilo koji gotov, na primer Supabase Auth ili Firebase Auth sa email kodom) i servis za slanje mejlova.
 
@@ -74,6 +74,16 @@ Namerno su izostavljeni, jer sadrže lične i zdravstvene podatke klijenata (upi
 - `qresp.json`, odgovori iz upitnika
 
 Izvoz baze se predaje posebno, direktno, kao jedan JSON fajl po kolekciji. Aplikacija radi i bez podataka.
+
+## Izvoz i uvoz podataka
+
+U Podešavanjima, kartica „Podaci" (`podaci.js`). Izvoz čita sve kolekcije sa spiska `PD_COLLS` i pravi jedan JSON fajl: `{app:'body-transform', v:1, at, colls:{kolekcija:[{id, ...polja}]}}`. Uvoz isti fajl upisuje dokument po dokument, `db.doc(kolekcija/id).set(polja)`, pod istim `id`.
+
+Vlasnik će ovim putem sam preneti sve klijente, programe, planove ishrane i izveštaje u novu bazu, čim aplikacija bude postavljena. Da bi to radilo:
+
+- kolekcije i polja ostaju pod istim imenima, a `id` dokumenata se čuva (veze idu po `id`: `dodele.clientId`, `izvestaji.clientId` i tako dalje)
+- `db.doc().set()` i jednokratno čitanje kolekcije moraju da rade za prijavljenog admina
+- uvoz i izvoz sme samo admin
 
 ## Pokretanje lokalno
 

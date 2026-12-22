@@ -1044,7 +1044,7 @@ h2.ir-h{margin:16px 0 8px}
 <div id="kapp" hidden></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script>window.BTV='22.12. u 20:47';</script>
+<script>window.BTV='22.12. u 21:31';</script>
 <script src="treninzi.js"></script>
 <script src="upitnik.js"></script>
 <script src="izvestaji.js"></script>
@@ -1053,7 +1053,7 @@ h2.ir-h{margin:16px 0 8px}
 <script src="dnevnik.js"></script>
 <script src="cilj.js"></script>
 <script src="analiza.js"></script>
-<script src="prenos.js"></script>
+<script src="prenos.js"></script><script src="podaci.js"></script>
 <script src="profil.js"></script>
 <script src="klijentapp.js"></script>
 <script src="blog.js"></script>
@@ -1229,6 +1229,8 @@ function vSoon(v){ const s=SOON[v]||['','','']; const n=(NAV.find(x=>x[0]===v)||
 function vSet(){ return topBar('Podešavanja','')+(typeof prnCard==='function'?prnCard()+prnFixCard():'')+`<div class="card" style="max-width:720px"><h2>Moja slika</h2><div class="ka-ph"><span class="av">${trPhoto()?`<img src="${esc(trPhoto())}" alt="">`:esc((meName||'M').slice(0,1))}</span><label class="btn ghost small" for="trPhotoIn" ${canWrite?'':'aria-disabled="true"'}>${trPhoto()?'Promeni sliku':'Dodaj sliku'}</label><input type="file" id="trPhotoIn" accept="image/*" ${canWrite?'':'disabled'}>${trPhoto()?`<button class="btn ghost small" data-act="trPhotoRm" ${canWrite?'':'disabled'}>Ukloni</button>`:''}</div><div class="sub">Klijenti vide tvoju sliku pored poruka koje im šalješ: uz pregledan izveštaj, uz poruke na vežbama i u Milan SOS-u.</div></div>`+`<div class="card" style="max-width:720px"><h2>Tema</h2><div class="acts"><button class="btn ${theme()==='dark'?'':'ghost'} small" data-act="tDark">Tamna</button><button class="btn ${theme()==='light'?'':'ghost'} small" data-act="tLight">Svetla</button></div><div class="sub">Tema se pamti na ovom uređaju, svako bira svoju.</div></div>
   <div class="card" style="max-width:720px"><h2>Prikaz</h2><div class="sub">Računar: širi raspored, cela nedelja programa i ceo profil klijenta na jednom ekranu. Telefon: uži raspored u jednoj koloni. Automatski bira po širini ekrana.</div><div class="acts">${[['auto','Automatski'],['dsk','Računar'],['tel','Telefon']].map(x=>`<button class="btn ${viewPref()===x[0]?'':'ghost'}" data-act="viewSet" data-id="${x[0]}">${x[1]}</button>`).join('')}</div></div>
   <div class="card" style="max-width:720px"><h2>Treneri</h2><div class="f"><label for="sTr">Imena, odvojena zarezom</label><input id="sTr" value="${esc(cfg.trainers.join(', '))}" ${canWrite?'':'disabled'}></div><div class="foot"><button class="btn small" data-act="saveTr" ${canWrite?'':'disabled'}>Sačuvaj</button></div></div>
+  ${typeof adCard==='function'?adCard():''}
+  ${typeof pdCard==='function'?pdCard():''}
   <div class="card" style="max-width:720px"><h2>Upitnik za klijente</h2><div class="sub">Prototip upitnika koji će klijent popunjavati pri prvoj prijavi.</div><div class="acts"><button class="btn ghost small" data-uq="open">Otvori prazan upitnik</button></div></div>
   <div class="card" style="max-width:720px"><h2>RIR, okvir za klijente</h2><div class="sub">Upisuje se sam uz svaku vežbu. Ručno upisan RIR na vežbi ima prednost.</div><div class="two"><div class="f"><label for="sR1">Prva nedelja, sve vežbe</label><input id="sR1" value="${esc(rirCfg().w1)}" ${canWrite?'':'disabled'}></div><div class="f"><label for="sR2">Kasnije, složene sa slobodnim tegovima</label><input id="sR2" value="${esc(rirCfg().comp)}" ${canWrite?'':'disabled'}></div></div><div class="two"><div class="f"><label for="sR3">Kasnije, izolacione i ostale</label><input id="sR3" value="${esc(rirCfg().iso)}" ${canWrite?'':'disabled'}></div><div class="f"><label for="sRu">Link ka tekstu o RIR-u na blogu</label><input id="sRu" value="${esc(rirCfg().url)}" placeholder="https://..." ${canWrite?'':'disabled'}></div></div><div class="foot"><button class="btn small" data-act="saveRir" ${canWrite?'':'disabled'}>Sačuvaj</button></div></div>`; }
 
