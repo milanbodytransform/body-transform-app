@@ -67,6 +67,9 @@ function exRx(x,intro,w1){ const s=exSets(x,intro,w1), p=x.tp||{}, t=x.tech||'st
   else if(t==='kard') return `${p.min||30} min${p.opis?', '+p.opis:''}`;
   else r=`${s} × ${x.rep||''}${exU(x)?' '+exU(x):''}`;
   return r+(x.pauza?` · pauza ${x.pauza} s`:''); }
+// superserija: vezba sa istim slovom grupe sama staje odmah ispod poslednje vezbe te grupe (A2 ispod A1), da trener ne pomera rucno
+function superJoin(day,x){ if(!day||x.tech!=='super') return; const g=String((x.tp||{}).grp||'A').toUpperCase(), L=day.ex, i=L.indexOf(x); if(i<0) return; const same=y=>y!==x&&y.tech==='super'&&String((y.tp||{}).grp||'A').toUpperCase()===g;
+  if(!L.some(same)) return; if((L[i-1]&&same(L[i-1]))||(L[i+1]&&same(L[i+1]))) return; L.splice(i,1); let j=-1; L.forEach((y,q)=>{ if(same(y)) j=q; }); L.splice(j+1,0,x); }
 function exLabels(list){ let n=0; const cnt={}; return list.map((x,i)=>{ if(x.tech==='super'){ const g=String((x.tp||{}).grp||'A').toUpperCase(); const prev=list[i-1]; if(!(prev&&prev.tech==='super'&&String((prev.tp||{}).grp||'A').toUpperCase()===g)) cnt[g]=0; cnt[g]=(cnt[g]||0)+1; return g+cnt[g]; } n++; return String(n); }); }
 function progStats(p){ const d=(p.days||[]); return `${d.length} ${d.length===1?'trening':(d.length>=2&&d.length<=4?'treninga':'treninga')} · ${d.reduce((s,x)=>s+(x.ex||[]).length,0)} vežbi`; }
 function activeOf(cid){ return dodele.find(d=>d.clientId===cid&&d.active!==false)||null; }
@@ -118,7 +121,7 @@ function vTpl(){
   const p=tv.edit?tv.draft:doc; const isD=tv.kind==='dodele'; const cl=isD?klijenti.find(k=>k.id===p.clientId):null;
   const crumb=isD?`<button data-nav="home">Početna</button><span>›</span><span>${esc(cl?cl.name:'Klijent')}</span><span>›</span><span>Program</span>`:`<button data-t="goTren">Treninzi</button><span>›</span><span>Šablon</span>`;
   let acts='';
-  if(tv.edit) acts=`<button class="btn ghost" data-t="cancelEdit">Odustani</button><button class="btn" data-t="saveTpl">Sačuvaj</button>`;
+  if(tv.edit) acts='';
   else if(isD) acts=`<button class="btn ghost" data-t="moreTpl" ${canWrite?'':'disabled'}>Još opcija</button><button class="btn" data-t="editTpl" ${canWrite?'':'disabled'}>Izmeni program</button>`;
   else acts=`<button class="btn ghost" data-t="moreTpl" ${canWrite?'':'disabled'}>Još opcija</button><button class="btn ghost" data-t="editTpl" ${canWrite?'':'disabled'}>Izmeni</button><button class="btn" data-t="assign" ${canWrite?'':'disabled'}>Dodeli klijentu</button>`;
   let h=(tv.edit?`<div class="t-back"><button class="btn ghost small" data-t="tBack">← Nazad</button><span class="sub">Izmene nisu sačuvane dok ne klikneš Sačuvaj.</span></div>`:'')+topBar(esc(p.name||(tv.edit?'Novi šablon':'Bez naziva')),crumb,acts);
@@ -144,6 +147,7 @@ function vTpl(){
     if(tv.edit) h+=`<button class="btn ghost" data-t="exAdd" style="align-self:flex-start">Dodaj vežbu</button>`;
 
   }
+  if(tv.edit) h+=`<div class="ir-foot t-foot"><button class="btn ghost" data-t="cancelEdit">Odustani</button><button class="btn" data-t="saveTpl">${isD?'Sačuvaj program':'Sačuvaj šablon'}</button></div>`;
   return `<div class="cols"><div class="left">${h}</div></div>`; }
 // ---- profil klijenta: deo za trening ----
 function trenPanel(k){ const a=activeOf(k.id); const w=a?weekOf(a):null; return `<h2>Trening</h2>${a?`<div class="kv"><span>Program</span><span>${esc(a.name||'Bez naziva')}</span></div><div class="kv"><span>Početak</span><span>${a.start?dmy(a.start)+(w?' ('+w+'. nedelja)':w===0?' (još nije počeo)':''):'Nije upisan'}</span></div>`:`<div class="sub">Nema dodeljen program.</div>`}<div class="acts">${a?`<button class="btn ghost small" data-t="openProg" data-id="${esc(a.id)}">Otvori program</button>`:''}<button class="btn small" data-t="assignTo" data-id="${esc(k.id)}" ${canWrite&&!k.arch?'':'disabled'}>${a?'Zameni program':'Dodeli trening'}</button><button class="btn ghost small" data-np="open" data-id="${esc(k.id)}">Napredak na treningu</button></div>`; }
@@ -229,7 +233,7 @@ function trenClick(t){ const a=t.dataset.t, id=t.dataset.id, i=+t.dataset.i; con
   if(a==='exUp'||a==='exDown'){ const j=i+(a==='exUp'?-1:1); if(j<0||j>=day.ex.length) return; [day.ex[i],day.ex[j]]=[day.ex[j],day.ex[i]]; return render(); }
   if(a==='xSetP'||a==='xSetM'){ const e=$('xSets'), v=Math.max(1,(+e.value||1)+(a==='xSetP'?1:-1)); e.value=v; $('xSetsB').textContent=v; return; }
   if(a==='exSave'){ const x=day.ex[mCtx.i]; const tech=$('xTech').value; const sets=Math.max(1,+$('xSets').value||1); const tp={}; (TECH[tech]||TECH.std).f.forEach(([k,l,ty])=>{ const v=$('xf_'+k).value.trim(); tp[k]=ty==='number'?(+v||0):v; }); if(tech==='super') tp.grp=String(tp.grp||'A').toUpperCase().slice(0,1)||'A';
-    Object.assign(x,{tech,sets,rep:$('xRep').value.trim(),pauza:+$('xPauza').value||0,rirM:$('xRir').value.trim(),tp,tempo:$('xTempo').value.trim(),note:$('xNote').value.trim()}); closeModal(); return render(); }
+    Object.assign(x,{tech,sets,rep:$('xRep').value.trim(),pauza:+$('xPauza').value||0,rirM:$('xRir').value.trim(),tp,tempo:$('xTempo').value.trim(),note:$('xNote').value.trim()}); superJoin(day,x); closeModal(); return render(); }
   if(a==='newVx') return vxForm(null);
   if(a==='pickNew'){ const q=$('pq')?$('pq').value.trim():''; const sw=mCtx&&mCtx.swap; closeModal(); return vxForm({n:q},true,sw); }
   if(a==='vxM'){ const on=!t.dataset.on; t.dataset.on=on?1:''; const dd=t.closest('.vx-dd'); if(dd) dd.querySelector('.vx-dd-v').textContent=[...dd.querySelectorAll('[data-on="1"]')].map(b=>b.dataset.id).join(', ')||'Izaberi'; return; }
